@@ -38,7 +38,7 @@ This release supports applications for the following development kit.
 
 ## AWS IoT Release Notes
 
-- See the [AWS IoT v1.0.0 Release Notes](https://github.com/Microchip-MPLAB-Harmony/aws_iot/tree/v1.0.0)
+- See the [AWS IoT v1.0.0 Release Notes](https://github.com/Microchip-MPLAB-Harmony/aws_iot/blob/v1.0.0/release_notes.md)
 
 ---
 
