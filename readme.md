@@ -1,7 +1,7 @@
 ﻿![Microchip logo](https://raw.githubusercontent.com/wiki/Microchip-MPLAB-Harmony/Microchip-MPLAB-Harmony.github.io/images/microchip_logo.png)
 ![Harmony logo small](https://raw.githubusercontent.com/wiki/Microchip-MPLAB-Harmony/Microchip-MPLAB-Harmony.github.io/images/microchip_mplab_harmony_logo_small.png)
 
-# MPLAB® Harmony 3 replaceme
+# MPLAB® Harmony 3 AWS IoT Application Examples for SAM E5x Family
 
 MPLAB® Harmony 3 is an extension of the MPLAB® ecosystem for creating embedded firmware solutions for Microchip 32-bit SAM and PIC® microcontroller and microprocessor devices.  Refer to the following links for more information.
 
@@ -11,12 +11,24 @@ MPLAB® Harmony 3 is an extension of the MPLAB® ecosystem for creating embedded
 - [Microchip MPLAB® Harmony](https://www.microchip.com/mplab/mplab-harmony)
 - [Microchip MPLAB® Harmony Pages](https://microchip-mplab-harmony.github.io/)
 
-This repository contains the MPLAB® Harmony 3 replaceme solutions and example applications. Quickly incorporate connectivity to your designs with replaceme ICs, modules, software and development kits that make connecting effortless for your customers. Our comprehensive replaceme portfolio has the technology to meet your range, data rate, interoperability, frequency and topology needs. Refer to the following links for release notes, training materials, and interface reference information.
+This repository contains the MPLAB® Harmony 3 AWS IoT Application Examples for SAM E5x family.
 
 - [Release Notes](./release_notes.md)
 - [MPLAB® Harmony License](./License.md)
 
-# Documentation
+To clone or download these applications from Github, go to the [main page of this repository](https://github.com/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x) and then click Clone button to clone this repository or download as zip file. This content can also be downloaded using MCC content manager available as part of the MPLAB® X IDE.
+
+
+# Contents Summary
+
+| Folder     | Description                                               |
+| ---        | ---                                                       |
+| apps       | Contains AWS IoT application examples                     |
+
+
+# Code Examples
+
+ **Note: This repo demonstrates wired connectivity only**
 
 Click [here](https://onlinedocs.microchip.com/v2/keyword-lookup?keyword=replaceme&redirect=true) to view the online documentation of code examples hosted in this repository.
 
@@ -26,19 +38,12 @@ To view the documentation offline, follow these steps:
 - Extract the zip file into a folder.
 - Navigate to the folder and open **index.html** in a web browser of your choice.
 
-# Contents Summary
-
-| Folder     | Description                                               |
-| ---        | ---                                                       |
-| apps       | Example applications for replaceme library components     |
-| config     | replaceme module configuration file                       |
-| drivers    | Driver/Firmware files for different products              |
 
 ____
 
-[![License](https://img.shields.io/badge/license-Harmony%20license-orange.svg)](https://github.com/Microchip-MPLAB-Harmony/replaceme/blob/master/license.md)
-[![Commit activity](https://img.shields.io/github/commit-activity/y/Microchip-MPLAB-Harmony/replaceme.svg)](https://github.com/Microchip-MPLAB-Harmony/replaceme/graphs/commit-activity)
-[![Contributors](https://img.shields.io/github/contributors-anon/Microchip-MPLAB-Harmony/replaceme.svg)]()
+[![License](https://img.shields.io/badge/license-Harmony%20license-orange.svg)](https://github.com/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x/blob/master/license.md)
+[![Commit activity](https://img.shields.io/github/commit-activity/y/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x.svg)](https://github.com/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x/graphs/commit-activity)
+[![Contributors](https://img.shields.io/github/contributors-anon/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x.svg)]()
 
 ____
 
@@ -49,7 +54,7 @@ ____
 [![Follow us on Facebook](https://img.shields.io/badge/Facebook-Follow%20us%20on%20Facebook-blue.svg)](https://www.facebook.com/microchiptechnology/)
 [![Follow us on Twitter](https://img.shields.io/twitter/follow/MicrochipTech.svg?style=social)](https://twitter.com/MicrochipTech)
 
-[![](https://img.shields.io/github/stars/Microchip-MPLAB-Harmony/replaceme.svg?style=social)]()
-[![](https://img.shields.io/github/watchers/Microchip-MPLAB-Harmony/replaceme.svg?style=social)]()
+[![](https://img.shields.io/github/stars/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x.svg?style=social)]()
+[![](https://img.shields.io/github/watchers/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x.svg?style=social)]()
 
 
