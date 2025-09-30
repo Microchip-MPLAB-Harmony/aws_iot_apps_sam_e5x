@@ -709,7 +709,7 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
     configASSERT( xSigBufferSize > 0 );
     configASSERT( pxSigLen != NULL );
     configASSERT( pucHash != NULL );
-    configASSERT( xHashLen > 0 );
+    configASSERT( (xHashLen > 0) && (xHashLen <= MBEDTLS_MD_MAX_SIZE) );
 
     if( pxEcDsaCtx != NULL )
     {
