@@ -30,11 +30,11 @@ To clone or download these applications from Github, go to the [main page of thi
 
  **Note: This repo demonstrates wired connectivity only**
 
-Click [here](https://onlinedocs.microchip.com/v2/keyword-lookup?keyword=replaceme&redirect=true) to view the online documentation of code examples hosted in this repository.
+Click [here](https://onlinedocs.microchip.com/v2/keyword-lookup?keyword=AWS_IOT_APPS_SAM_E5X_H3_AWS_IOT_APP_EX_SAM_E5X_FAMILY&redirect=true) to view the online documentation of code examples hosted in this repository.
 
 To view the documentation offline, follow these steps:
 
-- Download the publication as a zip file from [here](https://onlinedocs.microchip.com/download/GUID-replaceme?type=webhelp).
+- Download the publication as a zip file from [here](https://onlinedocs.microchip.com/download/GUID-5DB3F0EE-D9A0-4494-B6D4-3FA1A628AFF0?type=webhelp).
 - Extract the zip file into a folder.
 - Navigate to the folder and open **index.html** in a web browser of your choice.
 
