@@ -709,51 +709,59 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
     configASSERT( xSigBufferSize > 0 );
     configASSERT( pxSigLen != NULL );
     configASSERT( pucHash != NULL );
-    configASSERT( (xHashLen > 0) && (xHashLen <= MBEDTLS_MD_MAX_SIZE) );
-
-    if( pxEcDsaCtx != NULL )
+    
+    if ( (xHashLen <= 0) || (xHashLen > MBEDTLS_MD_MAX_SIZE) )
     {
-        pxP11Ctx = &( pxEcDsaCtx->xP11PkCtx );
+        lFinalResult = -1; 
+        configASSERT( false );
     }
     else
     {
-        xResult = CKR_FUNCTION_FAILED;
-    }
-
-    if( CKR_OK == xResult )
-    {
-        /* Use the PKCS#11 module to sign. */
-        xResult = pxP11Ctx->pxFunctionList->C_SignInit( pxP11Ctx->xSessionHandle,
-                                                        &xMech,
-                                                        pxP11Ctx->xPkHandle );
-    }
-
-    if( CKR_OK == xResult )
-    {
-        CK_ULONG ulSigLen = xSigBufferSize;
-
-        ( void ) memcpy( pucHashCopy, pucHash, xHashLen );
-
-        xResult = pxP11Ctx->pxFunctionList->C_Sign( pxP11Ctx->xSessionHandle,
-                                                    pucHashCopy, xHashLen,
-                                                    pucSig, &ulSigLen );
-
-        if( xResult == CKR_OK )
+        if( pxEcDsaCtx != NULL )
         {
-            *pxSigLen = ulSigLen;
+            pxP11Ctx = &( pxEcDsaCtx->xP11PkCtx );
         }
-    }
+        else
+        {
+            xResult = CKR_FUNCTION_FAILED;
+        }
 
-    if( xResult != CKR_OK )
-    {
-        LogError( ( "Failed to sign message using PKCS #11 with error code %02X.", xResult ) );
-        lFinalResult = -1;
-    }
-    else
-    {
-        lFinalResult = prvEcdsaSigToASN1InPlace( pucSig, xSigBufferSize, pxSigLen );
-    }
+        if( CKR_OK == xResult )
+        {
+            /* Use the PKCS#11 module to sign. */
+            xResult = pxP11Ctx->pxFunctionList->C_SignInit( pxP11Ctx->xSessionHandle,
+                                                            &xMech,
+                                                            pxP11Ctx->xPkHandle );
+        }
 
+        if( CKR_OK == xResult )
+        {
+            CK_ULONG ulSigLen = xSigBufferSize;
+
+            ( void ) memcpy( pucHashCopy, pucHash, xHashLen );
+
+            xResult = pxP11Ctx->pxFunctionList->C_Sign( pxP11Ctx->xSessionHandle,
+                                                        pucHashCopy, xHashLen,
+                                                        pucSig, &ulSigLen );
+
+            if( xResult == CKR_OK )
+            {
+                *pxSigLen = ulSigLen;
+            }
+        }
+
+        if( xResult != CKR_OK )
+        {
+            LogError( ( "Failed to sign message using PKCS #11 with error code %02X.", xResult ) );
+            lFinalResult = -1;
+        }
+        else
+        {
+            lFinalResult = prvEcdsaSigToASN1InPlace( pucSig, xSigBufferSize, pxSigLen );
+        }
+
+    }
+    
     return lFinalResult;
 }
 
