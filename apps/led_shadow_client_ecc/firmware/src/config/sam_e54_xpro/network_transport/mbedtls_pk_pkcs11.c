@@ -480,12 +480,12 @@ static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pk,
 
         if( xResult == CKR_OK )
         {
-            if( (BaseType_t)(pxAttrs[ 0 ].ulValueLen > 0) )
+            if( pxAttrs[ 0 ].ulValueLen > 0U )
             {
                 pxAttrs[ 0 ].pValue = pvPortMalloc( pxAttrs[ 0 ].ulValueLen );
             }
 
-            if( (BaseType_t)(pxAttrs[ 1 ].ulValueLen > 0) )
+            if( pxAttrs[ 1 ].ulValueLen > 0U )
             {
                 pxAttrs[ 1 ].pValue = pvPortMalloc( pxAttrs[ 1 ].ulValueLen );
             }
