@@ -14,7 +14,7 @@ int mbedtls_hardware_poll(void *data,
         uint32_t rand = TRNG_ReadData();
 
         size_t copy_len = (len - generated >= sizeof(rand)) ? sizeof(rand) : (len - generated);
-        memcpy(output + generated, &rand, copy_len);
+        (void)memcpy(output + generated, &rand, copy_len); //unused return value
         generated += copy_len;
     }
 

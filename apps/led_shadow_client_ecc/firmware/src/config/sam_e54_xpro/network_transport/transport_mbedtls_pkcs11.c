@@ -234,8 +234,8 @@ static void sslContextInit( SSLContext_t * pSslContext )
                               NULL );
     #endif /* MBEDTLS_DEBUG_C */
 
-    xInitializePkcs11Session( &( pSslContext->xP11Session ) );
-    C_GetFunctionList( &( pSslContext->pxP11FunctionList ) );
+    (void)xInitializePkcs11Session( &( pSslContext->xP11Session ) ); //unused return value
+    (void)C_GetFunctionList( &( pSslContext->pxP11FunctionList ) ); //unused return value
 }
 /*-----------------------------------------------------------*/
 
@@ -248,7 +248,7 @@ static void sslContextFree( SSLContext_t * pSslContext )
     mbedtls_x509_crt_free( &( pSslContext->clientCert ) );
     mbedtls_ssl_config_free( &( pSslContext->config ) );
     mbedtls_pk_free( &( pSslContext->privKey ) );
-    pSslContext->pxP11FunctionList->C_CloseSession( pSslContext->xP11Session );
+    (void)pSslContext->pxP11FunctionList->C_CloseSession( pSslContext->xP11Session ); //unused return value
 }
 
 /*-----------------------------------------------------------*/
@@ -685,7 +685,7 @@ static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyConte
 
     #if defined( MBEDTLS_THREADING_ALT )
         /* Set the mutex functions for mbed TLS thread safety. */
-        mbedtls_platform_threading_init();
+        (void)mbedtls_platform_threading_init(); //unused return value
     #endif
 
     /* Initialize contexts for random number generation. */
