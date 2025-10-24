@@ -195,7 +195,7 @@ CK_RV xInitializePkcs11Token( void )
             /* Initialize the token if it is not already. */
             xResult = pxFunctionList->C_InitToken( pxSlotId[ 0 ],
                                                    ( CK_UTF8CHAR_PTR ) configPKCS11_DEFAULT_USER_PIN,
-                                                   sizeof( configPKCS11_DEFAULT_USER_PIN ) - 1,
+                                                   sizeof( configPKCS11_DEFAULT_USER_PIN ) - 1U,
                                                    ( CK_UTF8CHAR_PTR ) "FreeRTOS" );
         }
     }
@@ -337,7 +337,7 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
         xResult = pxFunctionList->C_FindObjectsFinal( xSession );
     }
 
-    if( ( CKR_ARGUMENTS_BAD != xResult ) && ( ulCount == 0 ) )
+    if( ( CKR_ARGUMENTS_BAD != xResult ) && ( ulCount == 0U ) )
     {
         *pxHandle = CK_INVALID_HANDLE;
     }

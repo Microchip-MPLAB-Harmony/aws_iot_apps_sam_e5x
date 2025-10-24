@@ -449,9 +449,9 @@ static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pk,
     P11EcDsaCtx_t * pxP11EcDsaCtx = ( P11EcDsaCtx_t * ) pk;
     mbedtls_ecdsa_context * pxMbedEcDsaCtx = NULL;
 
-    configASSERT( pxFunctionList != NULL );
-    configASSERT( xSessionHandle != CK_INVALID_HANDLE );
-    configASSERT( xPkHandle != CK_INVALID_HANDLE );
+    configASSERT( (BaseType_t)(pxFunctionList != NULL) );
+    configASSERT( (BaseType_t)(xSessionHandle != CK_INVALID_HANDLE) );
+    configASSERT( (BaseType_t)(xPkHandle != CK_INVALID_HANDLE) );
 
     if( pxP11EcDsaCtx != NULL )
     {
@@ -480,12 +480,12 @@ static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pk,
 
         if( xResult == CKR_OK )
         {
-            if( pxAttrs[ 0 ].ulValueLen > 0 )
+            if( (BaseType_t)(pxAttrs[ 0 ].ulValueLen > 0) )
             {
                 pxAttrs[ 0 ].pValue = pvPortMalloc( pxAttrs[ 0 ].ulValueLen );
             }
 
-            if( pxAttrs[ 1 ].ulValueLen > 0 )
+            if( (BaseType_t)(pxAttrs[ 1 ].ulValueLen > 0) )
             {
                 pxAttrs[ 1 ].pValue = pvPortMalloc( pxAttrs[ 1 ].ulValueLen );
             }
@@ -567,9 +567,9 @@ static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
     int lReturn = 0;
 
     /* Check if zero byte is needed at beginning */
-    if( pucOctetStr[ 0 ] > 0x7F )
+    if( pucOctetStr[ 0 ] > 0x7FU )
     {
-        uxRequiredLen = uxOctetStrLen + 1;
+        uxRequiredLen = uxOctetStrLen + 1U;
     }
     else
     {
@@ -584,7 +584,7 @@ static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
         ( void ) memcpy( *ppucPosition, pucOctetStr, uxOctetStrLen );
 
         /* Prepend additional byte if necessary */
-        if( pucOctetStr[ 0 ] > 0x7F )
+        if( pucOctetStr[ 0 ] > 0x7FU )
         {
             *ppucPosition = &( ( *ppucPosition )[ -1 ] );
             **ppucPosition = 0;
@@ -625,11 +625,11 @@ static int prvEcdsaSigToASN1InPlace( unsigned char * pucSig,
     int lReturn = 0;
     size_t xComponentLen;
 
-    configASSERT( pucSig != NULL );
-    configASSERT( pxSigLen != NULL );
-    configASSERT( xSigBufferSize > *pxSigLen );
+    configASSERT( (BaseType_t)(pucSig != NULL) );
+    configASSERT( (BaseType_t)(pxSigLen != NULL) );
+    configASSERT( (BaseType_t)(xSigBufferSize > *pxSigLen) );
 
-    xComponentLen = ( *pxSigLen ) / 2;
+    xComponentLen = ( *pxSigLen ) / 2U;
 
     /* Write "S" portion VLT */
     lReturn = prvASN1WriteBigIntFromOctetStr( &pucPosition, pucTempBuf,
@@ -705,12 +705,12 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
     ( void ) ( plRng );
     ( void ) ( pvRng );
 
-    configASSERT( pucSig != NULL );
-    configASSERT( xSigBufferSize > 0 );
-    configASSERT( pxSigLen != NULL );
-    configASSERT( pucHash != NULL );
+    configASSERT( (BaseType_t)(pucSig != NULL) );
+    configASSERT( (BaseType_t)(xSigBufferSize > 0U) );
+    configASSERT( (BaseType_t)(pxSigLen != NULL) );
+    configASSERT( (BaseType_t)(pucHash != NULL) );
     
-    if ( (xHashLen <= 0) || (xHashLen > MBEDTLS_MD_MAX_SIZE) )
+    if ( (xHashLen <= 0U) || (xHashLen > (unsigned)MBEDTLS_MD_MAX_SIZE) )
     {
         lFinalResult = -1; 
         configASSERT( false );
@@ -947,14 +947,14 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
     ( void ) ( plRng );
     ( void ) ( pvRng );
 
-    configASSERT( pucSig != NULL );
-    configASSERT( xSigBufferSize > 0 );
-    configASSERT( pxSigLen != NULL );
-    configASSERT( pucHash != NULL );
-    configASSERT( xHashLen > 0 );
+    configASSERT( (BaseType_t)(pucSig != NULL) );
+    configASSERT( (BaseType_t)(xSigBufferSize > 0U) );
+    configASSERT( (BaseType_t)(pxSigLen != NULL) );
+    configASSERT( (BaseType_t)(pucHash != NULL) );
+    configASSERT( (BaseType_t)(xHashLen > 0U) );
 
-    configASSERT( xMdAlg == MBEDTLS_MD_SHA256 );
-    configASSERT( xHashLen <= sizeof( pxToBeSigned ) );
+    configASSERT( (BaseType_t)(xMdAlg == MBEDTLS_MD_SHA256) );
+    configASSERT( (BaseType_t)(xHashLen <= sizeof( pxToBeSigned )) );
 
     /* Sanity check buffer length. */
     if( xHashLen > sizeof( pxToBeSigned ) )
@@ -1055,9 +1055,9 @@ static CK_RV p11_rsa_ctx_init( mbedtls_pk_context * pk,
     P11RsaCtx_t * pxP11RsaCtx = ( P11RsaCtx_t * ) pk;
     mbedtls_rsa_context * pxMbedRsaCtx = NULL;
 
-    configASSERT( pxFunctionList != NULL );
-    configASSERT( xSessionHandle != CK_INVALID_HANDLE );
-    configASSERT( xPkHandle != CK_INVALID_HANDLE );
+    configASSERT( (BaseType_t)(pxFunctionList != NULL) );
+    configASSERT( (BaseType_t)(xSessionHandle != CK_INVALID_HANDLE) );
+    configASSERT( (BaseType_t)(xPkHandle != CK_INVALID_HANDLE) );
 
     if( pxP11RsaCtx != NULL )
     {

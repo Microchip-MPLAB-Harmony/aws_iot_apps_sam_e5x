@@ -221,14 +221,14 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
 
 static void sslContextInit( SSLContext_t * pSslContext )
 {
-    configASSERT( pSslContext != NULL );
+    configASSERT( (BaseType_t)(pSslContext != NULL) );
 
     mbedtls_ssl_config_init( &( pSslContext->config ) );
     mbedtls_x509_crt_init( &( pSslContext->rootCa ) );
     mbedtls_x509_crt_init( &( pSslContext->clientCert ) );
     mbedtls_ssl_init( &( pSslContext->context ) );
     #ifdef MBEDTLS_DEBUG_C
-        mbedtls_debug_set_threshold( LIBRARY_LOG_LEVEL + 1U );
+        mbedtls_debug_set_threshold( LIBRARY_LOG_LEVEL + 1 );
         mbedtls_ssl_conf_dbg( &( pSslContext->config ),
                               mbedtls_string_printf,
                               NULL );
@@ -241,7 +241,7 @@ static void sslContextInit( SSLContext_t * pSslContext )
 
 static void sslContextFree( SSLContext_t * pSslContext )
 {
-    configASSERT( pSslContext != NULL );
+    configASSERT( (BaseType_t)(pSslContext != NULL) );
 
     mbedtls_ssl_free( &( pSslContext->context ) );
     mbedtls_x509_crt_free( &( pSslContext->rootCa ) );
@@ -262,13 +262,13 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
     int32_t mbedtlsError = 0;
     CK_RV xResult = CKR_OK;
 
-    configASSERT( pNetworkContext != NULL );
-    configASSERT( pNetworkContext->pParams != NULL );
-    configASSERT( pHostName != NULL );
-    configASSERT( pNetworkCredentials != NULL );
-    configASSERT( pNetworkCredentials->pRootCa != NULL );
-    configASSERT( pNetworkCredentials->pClientCertLabel != NULL );
-    configASSERT( pNetworkCredentials->pPrivateKeyLabel != NULL );
+    configASSERT( (BaseType_t)(pNetworkContext != NULL) );
+    configASSERT( (BaseType_t)(pNetworkContext->pParams != NULL) );
+    configASSERT( (BaseType_t)(pHostName != NULL) );
+    configASSERT( (BaseType_t)(pNetworkCredentials != NULL) );
+    configASSERT( (BaseType_t)(pNetworkCredentials->pRootCa != NULL) );
+    configASSERT( (BaseType_t)(pNetworkCredentials->pClientCertLabel != NULL) );
+    configASSERT( (BaseType_t)(pNetworkCredentials->pPrivateKeyLabel != NULL) );
 
     pTlsTransportParams = pNetworkContext->pParams;
 
@@ -434,7 +434,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
         /* Enable SNI if requested. */
-        if( pNetworkCredentials->disableSni == pdFALSE )
+        if( pNetworkCredentials->disableSni == (int)pdFALSE )
         {
             mbedtlsError = mbedtls_ssl_set_hostname( &( pTlsTransportParams->sslContext.context ),
                                                      pHostName );
@@ -807,7 +807,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     /* Clean up on failure. */
     if( returnStatus != TLS_TRANSPORT_SUCCESS )
     {
-        if( isSocketConnected == pdTRUE )
+        if( isSocketConnected == (int)pdTRUE )
         {
             TCP_Sockets_Disconnect( pTlsTransportParams->tcpSocket );
             pTlsTransportParams->tcpSocket = NULL;
@@ -881,7 +881,7 @@ int32_t TLS_FreeRTOS_recv( NetworkContext_t * pNetworkContext,
         LogError( ( "invalid input, pBuffer == NULL" ) );
         tlsStatus = -1;
     }
-    else if( bytesToRecv == 0 )
+    else if( bytesToRecv == 0U )
     {
         LogError( ( "invalid input, bytesToRecv == 0" ) );
         tlsStatus = -1;
@@ -947,7 +947,7 @@ int32_t TLS_FreeRTOS_send( NetworkContext_t * pNetworkContext,
         LogError( ( "invalid input, pBuffer == NULL" ) );
         tlsStatus = -1;
     }
-    else if( bytesToSend == 0 )
+    else if( bytesToSend == 0U )
     {
         LogError( ( "invalid input, bytesToSend == 0" ) );
         tlsStatus = -1;

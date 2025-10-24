@@ -4,29 +4,29 @@
 
 
 project: led_shadow_client_ecc
-creation_date: 2025-09-15T11:41:16.330+05:30[Asia/Calcutta]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
+creation_date: 2025-10-24T15:13:04.801+05:30[Asia/Calcutta]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
 operating_system: Windows 11
 mcc_mode: IDE            # [IDE|Standalone|Headless]
 mcc_version: v5.5.2
 mcc_core_version: v5.7.1
 mplabx_version: v6.25        # if MPLAB X plugin only
-harmony_version: v1.5.4
-compiler: XC32 4.60
+harmony_version: v1.5.5
+compiler: XC32 5.00
 
 modules:
     - {name: "cryptoauthlib", version: "20250505"}
     - {name: "csp", version: "v3.23.0"}
     - {name: "tinycbor", version: "v0.5.4"}
+    - {name: "aws_iot", version: "fa_dev"}
     - {name: "coreJSON", version: "v3.3.0"}
     - {name: "FreeRTOS-Kernel", version: "V11.1.0"}
     - {name: "coreMQTT", version: "v2.3.1"}
     - {name: "mbedtls", version: "mbedtls-3.5.1"}
     - {name: "backoffAlgorithm", version: "v1.4.1"}
-    - {name: "ota-for-aws-iot-embedded-sdk", version: "v3.3.0-53-g57d3efa"}
+    - {name: "ota-for-aws-iot-embedded-sdk", version: "v3.5.0-mchp"}
     - {name: "core", version: "v3.15.5"}
     - {name: "Device-Shadow-for-AWS-IoT-embedded-sdk", version: "v1.4.1"}
     - {name: "CMSIS_5", version: "5.9.0"}
-    - {name: "aws_cloud", version: "v4.0.0-E1"}
     - {name: "net", version: "v3.14.3"}
     - {name: "FreeRTOS-Plus-TCP", version: "V4.2.2"}
     - {name: "bsp", version: "v3.23.0"}
