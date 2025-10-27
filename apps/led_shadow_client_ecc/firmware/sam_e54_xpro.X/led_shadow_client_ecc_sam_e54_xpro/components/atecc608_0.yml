@@ -1,0 +1,96 @@
+configVersion: 1.0.0
+componentName: atecc608_0
+coreVersion: 5.8.2
+device: ATSAME54P20A
+library: []
+dependency:
+- dependencyPackage: class com.microchip.mcc.harmony.HarmonyModule
+  name: atecc608_0
+  type: module
+  version: ''
+- dependencyPackage: ''
+  name: cryptoauthlib
+  type: package
+  version: v3.7.8
+customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
+data:
+  attachments:
+    children:
+    - children:
+      - attributes:
+          id: ATECC608_DEP_PLIB_I2C
+        children:
+        - children:
+          - attributes:
+              targetAttachmentID: SERCOM7_I2C
+              targetComponentID: sercom7
+            type: TargetAttachment
+          type: TargetAttachments
+        type: MultiCapability
+      type: Attachments
+    type: atecc608_0
+  elementPosition: {}
+  symbols:
+    HAL_INTERFACE:
+      attributes:
+        id: HAL_INTERFACE
+      children:
+      - children:
+        - attributes:
+            id: atecc608_0
+            value: SERCOM7
+          type: Dynamic
+        type: Values
+      type: String
+    I2C_ADDR:
+      attributes:
+        id: I2C_ADDR
+      children:
+      - children:
+        - attributes:
+            id: atecc608_0
+            value: '106'
+          type: Dynamic
+        type: Values
+      type: Hex
+    INTERFACE:
+      attributes:
+        id: INTERFACE
+      children:
+      - children:
+        - attributes:
+            id: readOnly
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            id: atecc608_0
+            value: '0'
+          type: Dynamic
+        type: Values
+      type: KeyValueSet
+    PART_TYPE:
+      attributes:
+        id: PART_TYPE
+      children:
+      - children:
+        - attributes:
+            value: '3'
+          type: User
+        type: Values
+      type: KeyValueSet
+    SWIBB_ENABLED:
+      attributes:
+        id: SWIBB_ENABLED
+      children:
+      - children:
+        - attributes:
+            id: atecc608_0
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+  userData: {}

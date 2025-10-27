@@ -4,20 +4,20 @@
 
 
 project: led_shadow_client_ecc
-creation_date: 2025-10-24T15:52:53.046+05:30[Asia/Calcutta]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
+creation_date: 2025-10-27T12:40:05.451+05:30[Asia/Calcutta]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
 operating_system: Windows 11
 mcc_mode: IDE            # [IDE|Standalone|Headless]
-mcc_version: v5.5.2
-mcc_core_version: v5.7.1
+mcc_version: v5.6.2
+mcc_core_version: v5.8.2
 mplabx_version: v6.25        # if MPLAB X plugin only
-harmony_version: v1.5.5
+harmony_version: v5.6.2
 compiler: XC32 5.00
 
 modules:
-    - {name: "cryptoauthlib", version: "20250505"}
+    - {name: "cryptoauthlib", version: "v3.7.8"}
     - {name: "csp", version: "v3.23.0"}
     - {name: "tinycbor", version: "v0.5.4"}
-    - {name: "aws_iot", version: "fa_dev"}
+    - {name: "aws_iot", version: "v1.0.0"}
     - {name: "coreJSON", version: "v3.3.0"}
     - {name: "FreeRTOS-Kernel", version: "V11.1.0"}
     - {name: "coreMQTT", version: "v2.3.1"}

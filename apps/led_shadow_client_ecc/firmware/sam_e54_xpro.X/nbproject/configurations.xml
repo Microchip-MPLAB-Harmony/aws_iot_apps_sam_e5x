@@ -754,9 +754,47 @@
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
                    projectFiles="true">
+      <logicalFolder name="led_shadow_client_ecc_sam_e54_xpro"
+                     displayName="led_shadow_client_ecc_sam_e54_xpro"
+                     projectFiles="true">
+        <logicalFolder name="components" displayName="components" projectFiles="true">
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sys_console.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/tc0.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/BSP_SAM_E54_Xplained_Pro.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/core.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/evsys.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/nvmctrl.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sys_command.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/tcpipNetConfig.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/cryptoauthlib_tng.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/HarmonyCore.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/drvExtPhyKsz8091.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/tcpipNetConfig_0.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/atecc608.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sys_console_0.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/awsFreertos.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/cryptoauthlib.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/drvMiim.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sys_debug.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/cmsis.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/atecc608_0.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sys_time.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sercom2.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/FreeRTOS.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/dfp.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/trng.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/sercom7.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/drvGmac.yml</itemPath>
+          <itemPath>led_shadow_client_ecc_sam_e54_xpro/components/cryptoauthlib_pkcs11.yml</itemPath>
+        </logicalFolder>
+        <itemPath>led_shadow_client_ecc_sam_e54_xpro/mcc-config.mc4</itemPath>
+      </logicalFolder>
       <itemPath>../src/config/sam_e54_xpro/harmony-manifest-success.yml</itemPath>
-      <itemPath>led_shadow_client_ecc.mc3</itemPath>
       <itemPath>../src/config/sam_e54_xpro/pin_configurations.csv</itemPath>
+    </logicalFolder>
+    <logicalFolder name="LibraryFiles"
+                   displayName="LibraryFiles"
+                   projectFiles="true">
     </logicalFolder>
     <logicalFolder name="LinkerScript"
                    displayName="Linker Files"
@@ -1316,8 +1354,8 @@
         <platform>3</platform>
       </toolsSet>
       <packs>
-        <pack name="SAME54_DFP" vendor="Microchip" version="3.9.244"/>
         <pack name="CMSIS" vendor="ARM" version="5.9.0"/>
+        <pack name="SAME54_DFP" vendor="Microchip" version="3.9.244"/>
       </packs>
       <ScriptingSettings>
       </ScriptingSettings>
@@ -1582,6 +1620,8 @@
         <property key="memories.programmemory" value="true"/>
         <property key="memories.programmemory.ranges" value="0-fffff"/>
         <property key="poweroptions.powerenable" value="false"/>
+        <property key="programmerToGoFilePath"
+                  value="D:/harmony/core_apps_sam_d5x_e5x/apps/system/console_debug/sys_console_debug_uart_read_write/firmware/sam_e54_xpro.X/debug/sam_e54_xpro/sam_e54_xpro_ptg"/>
         <property key="programoptions.eraseb4program" value="true"/>
         <property key="programoptions.preservedataflash" value="false"/>
         <property key="programoptions.preservedataflash.ranges"
