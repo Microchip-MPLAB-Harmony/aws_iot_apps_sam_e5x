@@ -250,9 +250,27 @@
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
                    projectFiles="true">
+      <logicalFolder name="bootloader_same54_xpro"
+                     displayName="bootloader_same54_xpro"
+                     projectFiles="true">
+        <logicalFolder name="components" displayName="components" projectFiles="true">
+          <itemPath>bootloader_same54_xpro/components/core.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/dfp.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/cmsis.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/stdio.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/evsys.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/nvmctrl.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/BSP_SAM_E54_Xplained_Pro.yml</itemPath>
+          <itemPath>bootloader_same54_xpro/components/sercom2.yml</itemPath>
+        </logicalFolder>
+        <itemPath>bootloader_same54_xpro/mcc-config.mc4</itemPath>
+      </logicalFolder>
       <itemPath>Makefile</itemPath>
       <itemPath>..\src\config\same54_xpro\harmony-manifest-success.yml</itemPath>
-      <itemPath>bootloader.mc3</itemPath>
+    </logicalFolder>
+    <logicalFolder name="LibraryFiles"
+                   displayName="LibraryFiles"
+                   projectFiles="true">
     </logicalFolder>
     <logicalFolder name="LinkerScript"
                    displayName="Linker Files"
@@ -442,6 +460,7 @@
       <C32>
         <property key="additional-warnings" value="true"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="cast-align" value="false"/>
         <property key="code-model" value="default"/>
         <property key="const-model" value="default"/>
@@ -520,6 +539,7 @@
         <property key="additional-options-use-response-files" value="false"/>
         <property key="additional-options-write-sla" value="false"/>
         <property key="allocate-dinit" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="code-dinit" value="false"/>
         <property key="ebase-addr" value=""/>
         <property key="enable-check-sections" value="false"/>
@@ -565,6 +585,7 @@
       <C32CPP>
         <property key="additional-warnings" value="false"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="check-new" value="false"/>
         <property key="eh-specs" value="true"/>
         <property key="enable-app-io" value="false"/>
@@ -593,6 +614,7 @@
         <property key="use-indirect-calls" value="false"/>
       </C32CPP>
       <C32Global>
+        <property key="appendMe" value=""/>
         <property key="combine-sourcefiles" value="false"/>
         <property key="common-include-directories" value=""/>
         <property key="common-macros" value=""/>
@@ -647,6 +669,8 @@
         <property key="memories.programmemory" value="true"/>
         <property key="memories.programmemory.ranges" value="0-fffff"/>
         <property key="poweroptions.powerenable" value="false"/>
+        <property key="programmerToGoFilePath"
+                  value="C:/harmony/h3/aws_iot_apps_sam_e5x/apps/bootloader/firmware/bootloader.X/debug/same54_xpro/bootloader_ptg"/>
         <property key="programoptions.eraseb4program" value="true"/>
         <property key="programoptions.preservedataflash" value="false"/>
         <property key="programoptions.preservedataflash.ranges"
@@ -666,7 +690,6 @@
         <property key="toolpack.updateoptions.packversion"
                   value="Press to select which tool pack to use"/>
         <property key="voltagevalue" value=""/>
-        <property key="x.erase.clearprot" value="true"/>
       </EdbgTool>
       <Simulator>
         <property key="codecoverage.enabled" value="Disable"/>
