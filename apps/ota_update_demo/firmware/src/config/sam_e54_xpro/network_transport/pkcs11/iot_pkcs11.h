@@ -23,8 +23,8 @@
  * http://www.FreeRTOS.org
  */
 
-#ifndef _AWS_PKCS11_H_
-#define _AWS_PKCS11_H_
+#ifndef _IOT_PKCS11_H_
+#define _IOT_PKCS11_H_
 
 #include <stdint.h>
 
@@ -245,4 +245,4 @@ CK_RV vAppendSHA256AlgorithmIdentifierSequence( uint8_t * x32ByteHashedMessage,
     #pragma pack(pop, cryptoki)
 #endif
 
-#endif /* ifndef _AWS_PKCS11_H_ */
+#endif /* ifndef _IOT_PKCS11_H_ */

@@ -61,8 +61,8 @@ int xMbedTLSBioTCPSocketsWrapperSend( void * ctx,
 {
     int32_t xReturnStatus;
 
-    configASSERT( ctx != NULL );
-    configASSERT( buf != NULL );
+    configASSERT( (BaseType_t)(ctx != NULL) );
+    configASSERT( (BaseType_t)(buf != NULL) );
 
     xReturnStatus = TCP_Sockets_Send( ( Socket_t ) ctx, buf, len );
 
@@ -106,8 +106,8 @@ int xMbedTLSBioTCPSocketsWrapperRecv( void * ctx,
 {
     int32_t xReturnStatus;
 
-    configASSERT( ctx != NULL );
-    configASSERT( buf != NULL );
+    configASSERT( (BaseType_t)(ctx != NULL) );
+    configASSERT( (BaseType_t)(buf != NULL) );
 
     xReturnStatus = TCP_Sockets_Recv( ( Socket_t ) ctx, buf, len );
 

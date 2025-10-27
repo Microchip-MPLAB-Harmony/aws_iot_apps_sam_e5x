@@ -833,8 +833,46 @@
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
                    projectFiles="true">
+      <logicalFolder name="ota_update_demo_sam_e54_xpro"
+                     displayName="ota_update_demo_sam_e54_xpro"
+                     projectFiles="true">
+        <logicalFolder name="components" displayName="components" projectFiles="true">
+          <itemPath>ota_update_demo_sam_e54_xpro/components/tcpipNetConfig.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sys_command.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/trng.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/drvGmac.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sys_time.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/cryptoauthlib_tng.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sys_debug.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/atecc608.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/evsys.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sercom2.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/FreeRTOS.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sys_console.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/cmsis.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/dfp.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/drvMiim.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/tcpipNetConfig_0.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/nvmctrl.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/HarmonyCore.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/BSP_SAM_E54_Xplained_Pro.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/core.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/atecc608_0.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/awsFreertos.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/cryptoauthlib.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/cryptoauthlib_pkcs11.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/drvExtPhyKsz8091.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sercom7.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/tc0.yml</itemPath>
+          <itemPath>ota_update_demo_sam_e54_xpro/components/sys_console_0.yml</itemPath>
+        </logicalFolder>
+        <itemPath>ota_update_demo_sam_e54_xpro/mcc-config.mc4</itemPath>
+      </logicalFolder>
       <itemPath>Makefile</itemPath>
-      <itemPath>ota_update_demo.mc3</itemPath>
+    </logicalFolder>
+    <logicalFolder name="LibraryFiles"
+                   displayName="LibraryFiles"
+                   projectFiles="true">
     </logicalFolder>
     <logicalFolder name="LinkerScript"
                    displayName="Linker Files"
@@ -1476,8 +1514,9 @@
         <makeCustomizationNormalizeHexFile>false</makeCustomizationNormalizeHexFile>
       </makeCustomizationType>
       <C32>
-        <property key="additional-warnings" value="true"/>
+        <property key="additional-warnings" value="false"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="cast-align" value="false"/>
         <property key="code-model" value="default"/>
         <property key="const-model" value="default"/>
@@ -1556,6 +1595,7 @@
         <property key="additional-options-use-response-files" value="false"/>
         <property key="additional-options-write-sla" value="false"/>
         <property key="allocate-dinit" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="code-dinit" value="false"/>
         <property key="ebase-addr" value=""/>
         <property key="enable-check-sections" value="false"/>
@@ -1602,6 +1642,7 @@
       <C32CPP>
         <property key="additional-warnings" value="false"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="check-new" value="false"/>
         <property key="eh-specs" value="true"/>
         <property key="enable-app-io" value="false"/>
@@ -1630,6 +1671,7 @@
         <property key="use-indirect-calls" value="false"/>
       </C32CPP>
       <C32Global>
+        <property key="appendMe" value=""/>
         <property key="combine-sourcefiles" value="false"/>
         <property key="common-include-directories" value=""/>
         <property key="common-macros" value=""/>
@@ -1685,7 +1727,7 @@
         <property key="memories.programmemory.ranges" value="0-fffff"/>
         <property key="poweroptions.powerenable" value="false"/>
         <property key="programmerToGoFilePath"
-                  value="C:/harmony/h3/aws_cloud/apps/ota_update_demo/firmware/sam_e54_xpro.X/debug/sam_e54_xpro/sam_e54_xpro_ptg"/>
+                  value="C:/harmony/h3/aws_iot_apps_sam_e5x/apps/ota_update_demo/firmware/sam_e54_xpro.X/debug/sam_e54_xpro/sam_e54_xpro_ptg"/>
         <property key="programoptions.eraseb4program" value="true"/>
         <property key="programoptions.preservedataflash" value="false"/>
         <property key="programoptions.preservedataflash.ranges"

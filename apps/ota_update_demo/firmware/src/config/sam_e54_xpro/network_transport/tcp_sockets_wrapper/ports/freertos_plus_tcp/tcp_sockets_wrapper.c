@@ -97,8 +97,8 @@ BaseType_t TCP_Sockets_Connect( Socket_t * pTcpSocket,
     struct freertos_sockaddr serverAddress = { 0 };
     TickType_t transportTimeout = 0;
 
-    configASSERT( pTcpSocket != NULL );
-    configASSERT( pHostName != NULL );
+    configASSERT( (BaseType_t)(pTcpSocket != NULL) );
+    configASSERT( (BaseType_t)(pHostName != NULL) );
 
     /* Create a new TCP socket. */
     tcpSocket = FreeRTOS_socket( FREERTOS_AF_INET, FREERTOS_SOCK_STREAM, FREERTOS_IPPROTO_TCP );
@@ -243,8 +243,8 @@ int32_t TCP_Sockets_Send( Socket_t xSocket,
     BaseType_t xSendStatus;
     int xReturnStatus = TCP_SOCKETS_ERRNO_ERROR;
 
-    configASSERT( xSocket != NULL );
-    configASSERT( pvBuffer != NULL );
+    configASSERT( (BaseType_t)(xSocket != NULL) );
+    configASSERT( (BaseType_t)(pvBuffer != NULL) );
 
     xSendStatus = FreeRTOS_send( xSocket, pvBuffer, xBufferLength, 0 );
 
@@ -307,8 +307,8 @@ int32_t TCP_Sockets_Recv( Socket_t xSocket,
     BaseType_t xRecvStatus;
     int xReturnStatus = TCP_SOCKETS_ERRNO_ERROR;
 
-    configASSERT( xSocket != NULL );
-    configASSERT( pvBuffer != NULL );
+    configASSERT( (BaseType_t)(xSocket != NULL) );
+    configASSERT( (BaseType_t)(pvBuffer != NULL) );
 
     xRecvStatus = FreeRTOS_recv( xSocket, pvBuffer, xBufferLength, 0 );
 

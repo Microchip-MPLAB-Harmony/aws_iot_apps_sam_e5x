@@ -86,4 +86,4 @@ BaseType_t CRYPTO_SignatureVerificationFinal( void * pvContext,
                                               uint8_t * pucSignature,
                                               size_t xSignatureLength );
 
-#endif /* ifndef __AWS_CRYPTO__H__ */
+#endif /* ifndef __CODE_SIGNATURE_VERIFICATION__H__ */

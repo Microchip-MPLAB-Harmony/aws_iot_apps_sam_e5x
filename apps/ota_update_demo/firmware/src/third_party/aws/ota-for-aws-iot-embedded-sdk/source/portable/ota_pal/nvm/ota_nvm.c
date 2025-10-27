@@ -1,5 +1,5 @@
 /*
-  * Copyright 2017 Microchip Technology Incorporated and its subsidiaries.
+  * Copyright 2025 Microchip Technology Incorporated and its subsidiaries.
   * 
   * Amazon FreeRTOS PKCS#11 for Curiosity PIC32MZEF V1.0.4
   * Copyright (C) 2018 Amazon.com, Inc. or its affiliates.  All Rights Reserved.
@@ -23,7 +23,7 @@
   ******************************************************************************
  */
 
-/* PKCS11 storage implementation for Microchip PIC32MZ platform. */
+/* PKCS11 storage implementation for Microchip. */
 
 #include "FreeRTOS.h"
 #include <stdlib.h>

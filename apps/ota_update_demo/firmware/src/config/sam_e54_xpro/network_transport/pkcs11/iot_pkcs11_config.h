@@ -24,12 +24,12 @@
  */
 
 /**
- * @file aws_pkcs11_config.h
+ * @file iot_pkcs11_config.h
  * @brief PCKS#11 config options.
  */
 
-#ifndef _AWS_PKCS11_CONFIG_H_
-#define _AWS_PKCS11_CONFIG_H_
+#ifndef _IOT_PKCS11_CONFIG_H_
+#define _IOT_PKCS11_CONFIG_H_
 
 #ifdef PIC32_USE_ECC
 extern const char * pcPkcs11GetThingName(void);
@@ -145,4 +145,4 @@ extern const char * pcPkcs11GetThingName(void);
  */
 #define pkcs11configLABEL_ROOT_CERTIFICATE                 "root"
 
-#endif /* _AWS_PKCS11_CONFIG_H_ include guard. */
+#endif /* _IOT_PKCS11_CONFIG_H_ include guard. */

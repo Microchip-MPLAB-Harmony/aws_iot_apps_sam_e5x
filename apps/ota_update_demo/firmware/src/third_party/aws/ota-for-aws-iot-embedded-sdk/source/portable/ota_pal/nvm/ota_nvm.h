@@ -1,5 +1,5 @@
 /*
-  * Copyright 2017 Microchip Technology Incorporated and its subsidiaries.
+  * Copyright 2025 Microchip Technology Incorporated and its subsidiaries.
   * 
   * Amazon FreeRTOS PKCS#11 for Curiosity PIC32MZEF V1.0.4
   * Copyright (C) 2018 Amazon.com, Inc. or its affiliates.  All Rights Reserved.
@@ -23,11 +23,11 @@
   ******************************************************************************
  */
 
-/* PKCS11 storage implementation for Microchip PIC32MZ platform. */
+/* PKCS11 storage implementation for Microchip platform. */
 
 
-#ifndef _PKCS11_NVM_H_
-#define _PKCS11_NVM_H_
+#ifndef _OTA_NVM_H_
+#define _OTA_NVM_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -71,5 +71,5 @@ bool AWS_FlashRegionLock(const uint32_t* ptrFlash);
 bool AWS_FlashRegionUnlock(const uint32_t* ptrFlash);
 
 
-#endif // _PKCS11_NVM_H_
+#endif // _OTA_NVM_H_
 
