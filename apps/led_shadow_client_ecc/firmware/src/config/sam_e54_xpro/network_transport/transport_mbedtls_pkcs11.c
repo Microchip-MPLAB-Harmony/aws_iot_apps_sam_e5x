@@ -438,7 +438,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
         /* Enable SNI if requested. */
-        if( pNetworkCredentials->disableSni == (int)pdFALSE )
+        if( pNetworkCredentials->disableSni == ( BaseType_t )pdFALSE )
         {
             mbedtlsError = mbedtls_ssl_set_hostname( &( pTlsTransportParams->sslContext.context ),
                                                      pHostName );
@@ -530,9 +530,10 @@ static int32_t generateRandomBytes( void * pvCtx,
     if( xResult != CKR_OK )
     {
         LogError( ( "Failed to generate random bytes from the PKCS #11 module." ) );
+        xResult = CKR_FUNCTION_FAILED;
     }
 
-    return xResult;
+    return ( int32_t )xResult;
 }
 
 /*-----------------------------------------------------------*/
@@ -594,9 +595,17 @@ static CK_RV readCertificateIntoContext( SSLContext_t * pSslContext,
     /* Decode the certificate. */
     if( CKR_OK == xResult )
     {
-        xResult = mbedtls_x509_crt_parse( pxCertificateContext,
+        int xCertificateParseStatus = mbedtls_x509_crt_parse( pxCertificateContext,
                                           ( const unsigned char * ) xTemplate.pValue,
                                           xTemplate.ulValueLen );
+        if (xCertificateParseStatus != 0)
+        {
+            xResult = CKR_FUNCTION_FAILED;
+        }
+        else
+        {
+            xResult = CKR_OK;
+        }
     }
 
     /* Free memory. */
@@ -626,9 +635,9 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     /* Get the PKCS #11 module/token slot count. */
     if( CKR_OK == xResult )
     {
-        xResult = ( BaseType_t ) pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
-                                                                          NULL,
-                                                                          &xCount );
+        xResult = pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
+                                                           NULL,
+                                                           &xCount );
     }
 
     /* Allocate memory to store the token slots. */
@@ -645,9 +654,9 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     /* Get all of the available private key slot identities. */
     if( CKR_OK == xResult )
     {
-        xResult = ( BaseType_t ) pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
-                                                                          pxSlotIds,
-                                                                          &xCount );
+        xResult = pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
+                                                           pxSlotIds,
+                                                           &xCount );
     }
     
     if( CKR_OK == xResult )
@@ -743,7 +752,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     TlsTransportParams_t * pTlsTransportParams = NULL;
     TlsTransportStatus_t returnStatus = TLS_TRANSPORT_SUCCESS;
     BaseType_t socketStatus = 0;
-    BaseType_t isSocketConnected = pdFALSE;
+    BaseType_t isSocketConnected = ( BaseType_t )pdFALSE;
 
     if( ( pNetworkContext == NULL ) ||
         ( pNetworkContext->pParams == NULL ) ||
@@ -794,7 +803,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
 /* Initialize mbedtls. */
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
-        isSocketConnected = pdTRUE;
+        isSocketConnected = ( BaseType_t )pdTRUE;
 
         returnStatus = initMbedtls( &( pTlsTransportParams->sslContext.entropyContext ),
                                     &( pTlsTransportParams->sslContext.ctrDrbgContext ) );
@@ -803,7 +812,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     /* Perform TLS handshake. */
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
-        isSocketConnected = pdTRUE;
+        isSocketConnected = ( BaseType_t )pdTRUE;
 
         returnStatus = tlsSetup( pNetworkContext, pHostName, pNetworkCredentials );
     }
@@ -811,7 +820,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     /* Clean up on failure. */
     if( returnStatus != TLS_TRANSPORT_SUCCESS )
     {
-        if( isSocketConnected == (int)pdTRUE )
+        if( isSocketConnected == ( BaseType_t )pdTRUE )
         {
             TCP_Sockets_Disconnect( pTlsTransportParams->tcpSocket );
             pTlsTransportParams->tcpSocket = NULL;

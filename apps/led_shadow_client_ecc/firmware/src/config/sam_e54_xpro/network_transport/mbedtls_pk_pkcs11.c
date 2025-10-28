@@ -600,7 +600,18 @@ static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
 
         if( lReturn > 0 )
         {
-            lReturn = ( size_t ) lReturn + uxRequiredLen;
+            size_t xTempSum = (size_t) lReturn + uxRequiredLen;
+
+            /* Check for potential overflow before converting back to int */
+            if (xTempSum > (size_t)INT_MAX)
+            {
+                /* Handle overflow safely (MISRA: define deterministic behaviour) */
+                lReturn = -1;
+            }
+            else
+            {
+                lReturn = (int)xTempSum;
+            }
         }
     }
 
@@ -778,7 +789,7 @@ static size_t p11_ecdsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx )
 
 static int p11_ecdsa_can_do( mbedtls_pk_type_t xType )
 {
-    return( xType == MBEDTLS_PK_ECDSA );
+    return (int)(xType == MBEDTLS_PK_ECDSA);
 }
 
 /*-----------------------------------------------------------*/
@@ -896,7 +907,7 @@ static size_t p11_rsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx )
 
 static int p11_rsa_can_do( mbedtls_pk_type_t xType )
 {
-    return( ( xType == MBEDTLS_PK_RSA ) || ( xType == MBEDTLS_PK_RSASSA_PSS ) );
+    return (int)(( xType == MBEDTLS_PK_RSA ) || ( xType == MBEDTLS_PK_RSASSA_PSS ));
 }
 
 /*-----------------------------------------------------------*/
