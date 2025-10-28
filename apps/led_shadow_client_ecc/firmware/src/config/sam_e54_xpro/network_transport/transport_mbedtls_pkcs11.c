@@ -128,6 +128,10 @@ static const char * pNoLowLevelMbedTlsCodeStr = "<No-Low-Level-Code>";
 
 /*-----------------------------------------------------------*/
 
+typedef int (*RngFunc_t)(void *p_ctx, unsigned char *p_buf, size_t len);
+
+/*-----------------------------------------------------------*/
+
 /**
  * @brief Initialize the mbed TLS structures in a network connection.
  *
@@ -322,7 +326,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
         mbedtls_ssl_conf_authmode( &( pTlsTransportParams->sslContext.config ),
                                    MBEDTLS_SSL_VERIFY_REQUIRED );
         mbedtls_ssl_conf_rng( &( pTlsTransportParams->sslContext.config ),
-                              (int (*)(void *, unsigned char *, size_t))generateRandomBytes,
+                              (RngFunc_t)generateRandomBytes,
                               &pTlsTransportParams->sslContext );
         mbedtls_ssl_conf_cert_profile( &( pTlsTransportParams->sslContext.config ),
                                        &( pTlsTransportParams->sslContext.certProfile ) );
