@@ -215,6 +215,7 @@
             <itemPath>../src/config/sam_e54_xpro/network_transport/transport_mbedtls_pkcs11.h</itemPath>
             <itemPath>../src/config/sam_e54_xpro/network_transport/mbedtls_bio_tcp_sockets_wrapper.h</itemPath>
             <itemPath>../src/config/sam_e54_xpro/network_transport/mbedtls_pkcs11.h</itemPath>
+            <itemPath>../src/config/sam_e54_xpro/network_transport/mbedtls_platform_memory.h</itemPath>
           </logicalFolder>
           <logicalFolder name="f3" displayName="osal" projectFiles="true">
             <itemPath>../src/config/sam_e54_xpro/osal/osal.h</itemPath>

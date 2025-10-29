@@ -21,19 +21,15 @@ implied, are granted under any patent or other intellectual property rights of
 Microchip or any third party.
 */
 
-
-#include <stddef.h>     // For size_t
-
+#include "mbedtls_platform_memory.h"
 #include "FreeRTOS.h"
-#include "task.h"
-#include "portable.h"
 
 void *mbedtls_platform_calloc(size_t nmemb, size_t size)
 {
-    return pvPortCalloc(nmemb, size);  
+    return pvPortCalloc(nmemb, size);
 }
 
 void mbedtls_platform_free(void *ptr)
 {
-    vPortFree(ptr);                    
+    vPortFree(ptr);
 }

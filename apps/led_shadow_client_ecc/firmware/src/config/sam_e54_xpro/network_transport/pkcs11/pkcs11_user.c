@@ -28,6 +28,8 @@ Microchip or any third party.
 
 extern ATCAIfaceCfg atecc608_0_init_data;
 
+extern const uint8_t atecc608_config[];
+
 #if PKCS11_USE_STATIC_CONFIG
 CK_RV pkcs11_config_interface(pkcs11_slot_ctx_ptr pSlot)
 {

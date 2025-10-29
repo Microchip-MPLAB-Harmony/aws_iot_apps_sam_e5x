@@ -87,7 +87,7 @@ CK_RV xGetSlotList( CK_SLOT_ID ** ppxSlotId,
  *
  *  \return CKR_OK or PKCS #11 error code. (PKCS #11 error codes are positive).
  */
-CK_RV prvOpenSession( CK_SESSION_HANDLE * pxSession,
+static CK_RV prvOpenSession( CK_SESSION_HANDLE * pxSession,
                       CK_SLOT_ID xSlotId )
 {
     CK_RV xResult;

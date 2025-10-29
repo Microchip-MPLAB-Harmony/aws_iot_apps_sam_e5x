@@ -81,8 +81,6 @@
 
 /*-----------------------------------------------------------*/
 
-bool PKCS11_LOGGED_IN = FALSE;
-
 /**
  * @brief Each compilation unit that consumes the NetworkContext must define it.
  * It should contain a single pointer as seen below whenever the header file

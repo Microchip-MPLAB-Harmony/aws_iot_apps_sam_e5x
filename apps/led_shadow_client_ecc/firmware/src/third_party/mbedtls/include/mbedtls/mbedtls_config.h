@@ -230,11 +230,9 @@ Microchip or any third party.
  */
 #define MBEDTLS_PLATFORM_MEMORY
 
-#include <stddef.h>
-void * mbedtls_platform_calloc( size_t nmemb,
-                                size_t size );
-                                
-void mbedtls_platform_free( void * ptr );
+#if defined(MBEDTLS_PLATFORM_MEMORY)
+#include "mbedtls_platform_memory.h"
+#endif
 
 /**
  * \def MBEDTLS_PLATFORM_NO_STD_FUNCTIONS
