@@ -126,10 +126,6 @@ static const char * pNoLowLevelMbedTlsCodeStr = "<No-Low-Level-Code>";
 
 /*-----------------------------------------------------------*/
 
-typedef int (*RngFunc_t)(void *p_ctx, unsigned char *p_buf, size_t len);
-
-/*-----------------------------------------------------------*/
-
 /**
  * @brief Initialize the mbed TLS structures in a network connection.
  *
@@ -169,7 +165,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
  *
  * @return Zero on success.
  */
-static int32_t generateRandomBytes( void * pvCtx,
+static int generateRandomBytes( void * pvCtx,
                                     unsigned char * pucRandom,
                                     size_t xRandomLength );
 
@@ -324,7 +320,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
         mbedtls_ssl_conf_authmode( &( pTlsTransportParams->sslContext.config ),
                                    MBEDTLS_SSL_VERIFY_REQUIRED );
         mbedtls_ssl_conf_rng( &( pTlsTransportParams->sslContext.config ),
-                              (RngFunc_t)generateRandomBytes,
+                              generateRandomBytes,
                               &pTlsTransportParams->sslContext );
         mbedtls_ssl_conf_cert_profile( &( pTlsTransportParams->sslContext.config ),
                                        &( pTlsTransportParams->sslContext.certProfile ) );
@@ -515,7 +511,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
 
 /*-----------------------------------------------------------*/
 
-static int32_t generateRandomBytes( void * pvCtx,
+static int generateRandomBytes( void * pvCtx,
                                     unsigned char * pucRandom,
                                     size_t xRandomLength )
 {
@@ -531,7 +527,7 @@ static int32_t generateRandomBytes( void * pvCtx,
         xResult = CKR_FUNCTION_FAILED;
     }
 
-    return ( int32_t )xResult;
+    return ( int )xResult;
 }
 
 /*-----------------------------------------------------------*/
@@ -547,7 +543,7 @@ static CK_RV readCertificateIntoContext( SSLContext_t * pSslContext,
 
     /* Get the handle of the certificate. */
     xResult = xFindObjectWithLabelAndClass( pSslContext->xP11Session,
-                                            ( char * ) pcLabelName,
+                                            pcLabelName,
                                             strnlen( pcLabelName,
                                                      pkcs11configMAX_LABEL_LENGTH ),
                                             xClass,
@@ -631,12 +627,9 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     CK_ULONG xCount = 0;
 
     /* Get the PKCS #11 module/token slot count. */
-    if( CKR_OK == xResult )
-    {
-        xResult = pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
-                                                           NULL,
-                                                           &xCount );
-    }
+    xResult = pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
+                                                       NULL,
+                                                       &xCount );
 
     /* Allocate memory to store the token slots. */
     if( CKR_OK == xResult )
@@ -661,7 +654,7 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     {
         /* Get the handle of the device private key. */
         xResult = xFindObjectWithLabelAndClass( pxCtx->xP11Session,
-                                                ( char * ) pcLabelName,
+                                                pcLabelName,
                                                 strnlen( pcLabelName,
                                                          pkcs11configMAX_LABEL_LENGTH ),
                                                 CKO_PRIVATE_KEY,
@@ -703,30 +696,19 @@ static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyConte
     mbedtls_entropy_init( pEntropyContext );
     mbedtls_ctr_drbg_init( pCtrDrbgContext );
 
+    /* Seed the random number generator. */
+    mbedtlsError = mbedtls_ctr_drbg_seed( pCtrDrbgContext,
+                                          mbedtls_entropy_func,
+                                          pEntropyContext,
+                                          NULL,
+                                          0 );
+
     if( mbedtlsError != 0 )
     {
-        LogError( ( "Failed to add entropy source: mbedTLSError= %s : %s.",
+        LogError( ( "Failed to seed PRNG: mbedTLSError= %s : %s.",
                     mbedtlsHighLevelCodeOrDefault( mbedtlsError ),
                     mbedtlsLowLevelCodeOrDefault( mbedtlsError ) ) );
         returnStatus = TLS_TRANSPORT_INTERNAL_ERROR;
-    }
-
-    if( returnStatus == TLS_TRANSPORT_SUCCESS )
-    {
-        /* Seed the random number generator. */
-        mbedtlsError = mbedtls_ctr_drbg_seed( pCtrDrbgContext,
-                                              mbedtls_entropy_func,
-                                              pEntropyContext,
-                                              NULL,
-                                              0 );
-
-        if( mbedtlsError != 0 )
-        {
-            LogError( ( "Failed to seed PRNG: mbedTLSError= %s : %s.",
-                        mbedtlsHighLevelCodeOrDefault( mbedtlsError ),
-                        mbedtlsLowLevelCodeOrDefault( mbedtlsError ) ) );
-            returnStatus = TLS_TRANSPORT_INTERNAL_ERROR;
-        }
     }
 
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
@@ -736,7 +718,6 @@ static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyConte
 
     return returnStatus;
 }
-/*-----------------------------------------------------------*/
 
 /*-----------------------------------------------------------*/
 

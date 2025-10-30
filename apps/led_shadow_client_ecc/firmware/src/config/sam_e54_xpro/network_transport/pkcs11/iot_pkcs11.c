@@ -190,7 +190,7 @@ CK_RV xInitializePkcs11Token( void )
             xTokenFlags = pxTokenInfo->flags;
         }
 
-        if( ( CKR_OK == xResult ) && !( CKF_TOKEN_INITIALIZED & xTokenFlags ) )
+        if( ( CKR_OK == xResult ) && (( CKF_TOKEN_INITIALIZED & xTokenFlags ) == 0UL) )
         {
             /* Initialize the token if it is not already. */
             xResult = pxFunctionList->C_InitToken( pxSlotId[ 0 ],
@@ -302,7 +302,7 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
     {
         { CKA_CLASS, &xClass,                sizeof( CK_OBJECT_CLASS ) },
         {CKA_KEY_TYPE, &keyType, sizeof(keyType)},
-        { CKA_LABEL, ( char * ) pcLabelName, strlen( pcLabelName )     }
+        { CKA_LABEL, (void *)pcLabelName, strlen( pcLabelName )     }
     };
 #endif
 
@@ -330,7 +330,7 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
                                                  &ulCount );
     }
 
-    if( ( CKR_OK == xResult ) && ( CK_TRUE == xFindInit ) )
+    if( CKR_OK == xResult )
     {
         /* Indicate to the module that the we're done looking for the indicated
          * type of object. */
@@ -347,7 +347,7 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
 
 /*-----------------------------------------------------------*/
 
-CK_RV vAppendSHA256AlgorithmIdentifierSequence( uint8_t * x32ByteHashedMessage,
+CK_RV vAppendSHA256AlgorithmIdentifierSequence( const uint8_t * x32ByteHashedMessage,
                                                 uint8_t * x51ByteHashOidBuffer )
 {
     CK_RV xResult = CKR_OK;

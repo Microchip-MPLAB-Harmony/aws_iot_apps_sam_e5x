@@ -85,6 +85,13 @@ int xMbedTLSBioTCPSocketsWrapperSend( void * ctx,
             break;
 
         default:
+            /* Preserve positive return (bytes sent). If negative (unknown TCP error),
+             * map to MBEDTLS_ERR_SSL_INTERNAL_ERROR so upper layer gets an SSL error.
+             * This is intentional and non-empty for static analysis. */
+            if( xReturnStatus < 0 )
+            {
+                xReturnStatus = MBEDTLS_ERR_SSL_INTERNAL_ERROR;
+            }
             break;
     }
 
@@ -113,11 +120,11 @@ int xMbedTLSBioTCPSocketsWrapperRecv( void * ctx,
 
     switch( xReturnStatus )
     {
-        /* No data could be sent because the socket was or just got closed. */
+        /* No data could be received because the socket was or just got closed. */
         case TCP_SOCKETS_ERRNO_ENOTCONN:
-        /* No data could be sent because there was insufficient memory. */
+        /* No data could be received because there was insufficient memory. */
         case TCP_SOCKETS_ERRNO_ENOMEM:
-        /* No data could be sent because xSocket was not a valid TCP socket. */
+        /* No data could be received because xSocket was not a valid TCP socket. */
         case TCP_SOCKETS_ERRNO_EINVAL:
             xReturnStatus = MBEDTLS_ERR_SSL_INTERNAL_ERROR;
             break;
@@ -128,6 +135,13 @@ int xMbedTLSBioTCPSocketsWrapperRecv( void * ctx,
             break;
 
         default:
+            /* Preserve positive return (bytes received). If negative (unknown TCP error),
+             * map to MBEDTLS_ERR_SSL_INTERNAL_ERROR so upper layer gets an SSL error.
+             * This is intentional and non-empty for static analysis. */
+            if( xReturnStatus < 0 )
+            {
+                xReturnStatus = MBEDTLS_ERR_SSL_INTERNAL_ERROR;
+            }
             break;
     }
 

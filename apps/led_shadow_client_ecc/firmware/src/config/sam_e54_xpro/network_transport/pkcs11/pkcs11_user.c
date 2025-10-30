@@ -35,7 +35,7 @@ CK_RV pkcs11_config_interface(pkcs11_slot_ctx_ptr pSlot)
 {
     CK_RV rv = CKR_ARGUMENTS_BAD;
 
-    if (pSlot)
+    if ( pSlot != NULL )
     {
 #if defined(ATCA_HAL_I2C) && defined(ATCA_ATECC608_SUPPORT)
         pSlot->interface_config = atecc608_0_init_data;

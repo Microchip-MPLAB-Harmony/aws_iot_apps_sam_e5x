@@ -34,10 +34,10 @@ int mbedtls_hardware_poll(void *data,
     size_t generated = 0;
 
     while (generated < len) {
-        uint32_t rand = TRNG_ReadData();
+        uint32_t random_val = TRNG_ReadData();
 
-        size_t copy_len = (len - generated >= sizeof(rand)) ? sizeof(rand) : (len - generated);
-        (void)memcpy(output + generated, &rand, copy_len); //unused return value
+        size_t copy_len = (len - generated >= sizeof(random_val)) ? sizeof(random_val) : (len - generated);
+        (void)memcpy( (void *)(output + generated), (const void *)(&random_val), copy_len); //unused return value
         generated += copy_len;
     }
 

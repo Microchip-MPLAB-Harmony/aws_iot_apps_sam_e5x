@@ -394,11 +394,26 @@
  * on the failing line for viewing in a debugger. */
 /* Prevent C specific syntax being included in assembly files. */
 #ifndef __LANGUAGE_ASSEMBLY
+
+    #include <stdint.h>
+
     void vAssertCalled( const char *pcFileName, unsigned long ulLine );
-    #define configASSERT( x ) if( ( x ) == 0 ) vAssertCalled( __FILE__, __LINE__ )
+
+    static inline void vConfigAssertHandler( intptr_t xCondition,
+                                             const char * pcFile,
+                                             unsigned long ulLine )
+    {
+        if( ( xCondition ) == 0 )
+        {
+            vAssertCalled( pcFile, ulLine );
+        }
+    }
+
+    #define configASSERT( x )  ( vConfigAssertHandler( (intptr_t)( x ), __FILE__, __LINE__ ) )
+
 #endif
-
-
+    
+    
 /******************************************************************************/
 /* ARMv7-M and ARMv8-M port Specific Configuration definitions. ***************/
 /******************************************************************************/

@@ -112,7 +112,7 @@ static void * p11_ecdsa_ctx_alloc( void );
  * @param xPkHandle The CK_OBJECT_HANDLE for the target private key.
  * @return CKR_OK on success
  */
-static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pxMbedtlsPkCtx,
+static CK_RV p11_ecdsa_ctx_init( void * pvMbedtlsPkCtx,
                                  CK_FUNCTION_LIST_PTR pxFunctionList,
                                  CK_SESSION_HANDLE xSessionHandle,
                                  CK_OBJECT_HANDLE xPkHandle );
@@ -261,7 +261,7 @@ static int p11_rsa_check_pair( mbedtls_pk_context * pvPub,
 
 static void * p11_rsa_ctx_alloc( void );
 
-static CK_RV p11_rsa_ctx_init( mbedtls_pk_context * pk,
+static CK_RV p11_rsa_ctx_init( void * pvPk,
                                CK_FUNCTION_LIST_PTR pxFunctionList,
                                CK_SESSION_HANDLE xSessionHandle,
                                CK_OBJECT_HANDLE xPkHandle );
@@ -442,13 +442,13 @@ static void p11_ecdsa_ctx_free( void * pvCtx )
 
 /*-----------------------------------------------------------*/
 
-static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pxMbedtlsPkCtx,
+static CK_RV p11_ecdsa_ctx_init( void * pvMbedtlsPkCtx,
                                  CK_FUNCTION_LIST_PTR pxFunctionList,
                                  CK_SESSION_HANDLE xSessionHandle,
                                  CK_OBJECT_HANDLE xPkHandle )
 {
     CK_RV xResult = CKR_OK;
-    P11EcDsaCtx_t * pxP11EcDsaCtx = ( P11EcDsaCtx_t * ) pxMbedtlsPkCtx;
+    P11EcDsaCtx_t * pxP11EcDsaCtx = ( P11EcDsaCtx_t * ) pvMbedtlsPkCtx;
     mbedtls_ecdsa_context * pxMbedEcDsaCtx = NULL;
 
     configASSERT( (BaseType_t)(pxFunctionList != NULL) );
@@ -666,7 +666,7 @@ static int prvEcdsaSigToASN1InPlace( unsigned char * pucSig,
     {
         uxLen += ( size_t ) lReturn;
         lReturn = mbedtls_asn1_write_tag( &pucPosition, pucTempBuf,
-                                          MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE );
+                                          (unsigned)MBEDTLS_ASN1_CONSTRUCTED | (unsigned)MBEDTLS_ASN1_SEQUENCE );
     }
 
     if( lReturn > 0 )
@@ -715,8 +715,12 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
 
     /* Unused parameters. */
     ( void ) ( xMdAlg );
-    ( void ) ( plRng );
     ( void ) ( pvRng );
+    
+    if ( plRng != NULL )
+    {
+        /* do nothing */
+    }
 
     configASSERT( (BaseType_t)(pucSig != NULL) );
     configASSERT( (BaseType_t)(xSigBufferSize > 0U) );
@@ -726,7 +730,7 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
     if ( (xHashLen <= 0U) || (xHashLen > (unsigned)MBEDTLS_MD_MAX_SIZE) )
     {
         lFinalResult = -1; 
-        configASSERT( false );
+        configASSERT( (xHashLen > 0U) && (xHashLen <= (unsigned)MBEDTLS_MD_MAX_SIZE) );
     }
     else
     {
@@ -820,12 +824,17 @@ static int p11_ecdsa_check_pair( mbedtls_pk_context * pvPub,
 {
     P11EcDsaCtx_t * pxP11PrvKey = ( P11EcDsaCtx_t * ) pxMbedtlsPkCtx->pk_ctx;
 
-    mbedtls_ecp_keypair * pxPubKey = ( mbedtls_ecp_keypair * ) pvPub;
+    mbedtls_ecp_keypair * pxPubKey = mbedtls_pk_ec( *pvPub );
+    configASSERT( (BaseType_t)(pxPubKey != NULL) );
+    
     mbedtls_ecp_keypair * pxPrvKey = &( pxP11PrvKey->xMbedEcDsaCtx );
 
     int lResult = 0;
 
-    ( void ) lFRng;
+    if ( lFRng != NULL )
+    {
+        /* do nothing */
+    }
     ( void ) pvPRng;
 
     if( ( pxPubKey == NULL ) || ( pxPrvKey == NULL ) )
@@ -957,7 +966,10 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
     };
 
     /* Unused parameters. */
-    ( void ) ( plRng );
+    if ( plRng != NULL )
+    {
+        /* do nothing */
+    }
     ( void ) ( pvRng );
 
     configASSERT( (BaseType_t)(pucSig != NULL) );
@@ -986,7 +998,7 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
 
     if( xResult == CKR_OK )
     {
-        xResult = vAppendSHA256AlgorithmIdentifierSequence( ( uint8_t * ) pucHash, pxToBeSigned );
+        xResult = vAppendSHA256AlgorithmIdentifierSequence( ( const uint8_t * ) pucHash, pxToBeSigned );
     }
 
     if( CKR_OK == xResult )
@@ -1059,13 +1071,13 @@ static void * p11_rsa_ctx_alloc( void )
 
 /*-----------------------------------------------------------*/
 
-static CK_RV p11_rsa_ctx_init( mbedtls_pk_context * pk,
+static CK_RV p11_rsa_ctx_init( void * pvPk,
                                CK_FUNCTION_LIST_PTR pxFunctionList,
                                CK_SESSION_HANDLE xSessionHandle,
                                CK_OBJECT_HANDLE xPkHandle )
 {
     CK_RV xResult = CKR_OK;
-    P11RsaCtx_t * pxP11RsaCtx = ( P11RsaCtx_t * ) pk;
+    P11RsaCtx_t * pxP11RsaCtx = ( P11RsaCtx_t * ) pvPk;
     mbedtls_rsa_context * pxMbedRsaCtx = NULL;
 
     configASSERT( (BaseType_t)(pxFunctionList != NULL) );

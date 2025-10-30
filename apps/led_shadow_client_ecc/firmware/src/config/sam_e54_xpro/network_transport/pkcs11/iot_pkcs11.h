@@ -23,8 +23,8 @@
  * http://www.FreeRTOS.org
  */
 
-#ifndef _IOT_PKCS11_H_
-#define _IOT_PKCS11_H_
+#ifndef IOT_PKCS11_H
+#define IOT_PKCS11_H
 
 #include <stdint.h>
 
@@ -131,12 +131,6 @@
 
 /* Bring in the public header. */
 
-/* Undefine the macro for Keil Compiler to avoid conflict */
-#if defined( __PASTE ) && defined( __CC_ARM )
-    /* ARM RCVT stdint.h has a duplicate definition with PKCS #11. */
-    #undef __PASTE
-#endif
-
 #include "pkcs11.h"
 
 /* Certificate Template */
@@ -238,11 +232,11 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
  * \return CKR_OK if successful, CKR_ARGUMENTS_BAD if NULL pointer passed in.
  *
  */
-CK_RV vAppendSHA256AlgorithmIdentifierSequence( uint8_t * x32ByteHashedMessage,
+CK_RV vAppendSHA256AlgorithmIdentifierSequence( const uint8_t * x32ByteHashedMessage,
                                                 uint8_t * x51ByteHashOidBuffer );
 
 #ifdef _WIN32
     #pragma pack(pop, cryptoki)
 #endif
 
-#endif /* ifndef _IOT_PKCS11_H_ */
+#endif /* ifndef IOT_PKCS11_H */

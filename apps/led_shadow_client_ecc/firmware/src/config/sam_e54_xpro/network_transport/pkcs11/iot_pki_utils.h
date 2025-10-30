@@ -23,8 +23,8 @@
  * http://www.FreeRTOS.org
  */
 
-#ifndef _IOT_PKI_UTILS_H_
-#define _IOT_PKI_UTILS_H_
+#ifndef IOT_PKI_UTILS_H
+#define IOT_PKI_UTILS_H
 
 
 /**
@@ -75,4 +75,4 @@ int PKI_mbedTLSSignatureToPkcs11Signature( uint8_t * pxSignaturePKCS,
 int PKI_pkcs11SignatureTombedTLSSignature( uint8_t * pucSig,
                                            size_t * pxSigLen );
 
-#endif /* ifndef _IOT_PKI_UTILS_H_ */
+#endif /* ifndef IOT_PKI_UTILS_H */

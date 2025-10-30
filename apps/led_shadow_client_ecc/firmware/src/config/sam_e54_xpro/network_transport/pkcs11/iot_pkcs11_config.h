@@ -28,8 +28,8 @@
  * @brief PCKS#11 config options.
  */
 
-#ifndef _IOT_PKCS11_CONFIG_H_
-#define _IOT_PKCS11_CONFIG_H_
+#ifndef IOT_PKCS11_CONFIG_H
+#define IOT_PKCS11_CONFIG_H
 
 #ifdef PIC32_USE_ECC
 extern const char * pcPkcs11GetThingName(void);
@@ -145,4 +145,4 @@ extern const char * pcPkcs11GetThingName(void);
  */
 #define pkcs11configLABEL_ROOT_CERTIFICATE                 "root"
 
-#endif /* _IOT_PKCS11_CONFIG_H_ include guard. */
+#endif /* IOT_PKCS11_CONFIG_H include guard. */
