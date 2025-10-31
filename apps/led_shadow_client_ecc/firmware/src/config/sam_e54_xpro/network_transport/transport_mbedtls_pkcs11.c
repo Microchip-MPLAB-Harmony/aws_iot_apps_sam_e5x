@@ -79,20 +79,8 @@
 #include "pkcs11.h"
 #include "iot_pki_utils.h"
 
-/*-----------------------------------------------------------*/
-
-/**
- * @brief Each compilation unit that consumes the NetworkContext must define it.
- * It should contain a single pointer as seen below whenever the header file
- * of this transport implementation is included to your project.
- *
- * @note When using multiple transports in the same compilation unit,
- *       define this pointer as void *.
- */
-struct NetworkContext
-{
-    TlsTransportParams_t * pParams;
-};
+/* Include network context helper header. */
+#include "network_context_helper.h"
 
 /*-----------------------------------------------------------*/
 
@@ -680,7 +668,7 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     return xResult;
 }
 
-//To be used by aws_cloud
+//To be used by aws_iot
 static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyContext,
                                          mbedtls_ctr_drbg_context * pCtrDrbgContext )
 {
@@ -710,8 +698,7 @@ static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyConte
                     mbedtlsLowLevelCodeOrDefault( mbedtlsError ) ) );
         returnStatus = TLS_TRANSPORT_INTERNAL_ERROR;
     }
-
-    if( returnStatus == TLS_TRANSPORT_SUCCESS )
+    else
     {
         LogDebug( ( "Successfully initialized mbedTLS." ) );
     }

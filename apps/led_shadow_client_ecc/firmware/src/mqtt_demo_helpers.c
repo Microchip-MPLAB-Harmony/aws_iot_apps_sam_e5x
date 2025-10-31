@@ -61,6 +61,10 @@
 #include "transport_mbedtls_pkcs11.h"
 
 #include "iot_pkcs11_config.h"
+
+/* Include network context helper header. */
+#include "network_context_helper.h"
+
 /*------------- Demo configurations -------------------------*/
 
 /**
@@ -202,20 +206,6 @@ typedef struct PublishPackets
      */
     MQTTPublishInfo_t pubInfo;
 } PublishPackets_t;
-
-/*-----------------------------------------------------------*/
-
-/**
- * @brief Each compilation unit that consumes the NetworkContext must define it.
- * It should contain a single pointer to the type of your desired transport.
- * When using multiple transports in the same compilation unit, define this pointer as void *.
- *
- * @note Transport stacks are defined in FreeRTOS-Plus/Source/Application-Protocols/network_transport.
- */
-struct NetworkContext
-{
-    TlsTransportParams_t * pParams;
-};
 
 /*-----------------------------------------------------------*/
 

@@ -48,17 +48,12 @@
     #define LIBRARY_LOG_LEVEL    LOG_INFO
 #endif
 
-//extern void vLoggingPrintf( const char * pcFormatString,
-//                            ... );
-
 #include "logging_stack.h"
 
 /* Standard includes. */
 #include <string.h>
 
 /* TCP Sockets Wrapper include.*/
-/* Let sockets wrapper know that Socket_t is defined already. */
-#define SOCKET_T_TYPEDEFED
 #include "tcp_sockets_wrapper.h"
 
 /**

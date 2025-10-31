@@ -92,6 +92,8 @@ Microchip or any third party.
 /* Include MQTT demo helpers header. */
 #include "mqtt_demo_helpers.h"
 
+/* Include network context helper header. */
+#include "network_context_helper.h"
 
 
 /**
@@ -237,20 +239,6 @@ Microchip or any third party.
  * @brief The length of #democonfigSHADOW_NAME.
  */
 #define SHADOW_NAME_LENGTH    ( ( uint16_t ) ( sizeof( democonfigSHADOW_NAME ) - 1 ) )
-
-/*-----------------------------------------------------------*/
-
-/**
- * @brief Each compilation unit that consumes the NetworkContext must define it.
- * It should contain a single pointer to the type of your desired transport.
- * When using multiple transports in the same compilation unit, define this pointer as void *.
- *
- * @note Transport stacks are defined in FreeRTOS-Plus/Source/Application-Protocols/network_transport.
- */
-struct NetworkContext
-{
-    TlsTransportParams_t * pParams;
-};
 
 /*-----------------------------------------------------------*/
 

@@ -287,24 +287,23 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
 {
     CK_RV xResult = CKR_OK;
     CK_ULONG ulCount = 0;
-    CK_BBOOL xFindInit = CK_FALSE;
     CK_FUNCTION_LIST_PTR pxFunctionList;
-
-#if 0 
-    CK_ATTRIBUTE xTemplate[ 2 ] =
+    
+    union 
     {
-        { CKA_LABEL, ( char * ) pcLabelName, strlen( pcLabelName )     },
-        { CKA_CLASS, &xClass,                sizeof( CK_OBJECT_CLASS ) }
-    };
-#else
+        const char * cptr;
+        void * ptr;
+    }U_C_2_VOID ;
+    
+    U_C_2_VOID.cptr = pcLabelName;
+
     CK_KEY_TYPE keyType = CKK_ECDSA;
     CK_ATTRIBUTE xTemplate[] =
     {
         { CKA_CLASS, &xClass,                sizeof( CK_OBJECT_CLASS ) },
         {CKA_KEY_TYPE, &keyType, sizeof(keyType)},
-        { CKA_LABEL, (void *)pcLabelName, strlen( pcLabelName )     }
+        { CKA_LABEL, U_C_2_VOID.ptr, strlen( pcLabelName )     }
     };
-#endif
 
     xResult = C_GetFunctionList( &pxFunctionList );
 
@@ -322,7 +321,6 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
 
     if( CKR_OK == xResult )
     {
-        xFindInit = CK_TRUE;
         /* Find the first matching object, if any. */
         xResult = pxFunctionList->C_FindObjects( xSession,
                                                  pxHandle,

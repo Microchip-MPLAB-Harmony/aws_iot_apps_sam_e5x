@@ -216,6 +216,7 @@
             <itemPath>../src/config/sam_e54_xpro/network_transport/mbedtls_bio_tcp_sockets_wrapper.h</itemPath>
             <itemPath>../src/config/sam_e54_xpro/network_transport/mbedtls_pkcs11.h</itemPath>
             <itemPath>../src/config/sam_e54_xpro/network_transport/mbedtls_platform_memory.h</itemPath>
+            <itemPath>../src/config/sam_e54_xpro/network_transport/network_context_helper.h</itemPath>
           </logicalFolder>
           <logicalFolder name="f3" displayName="osal" projectFiles="true">
             <itemPath>../src/config/sam_e54_xpro/osal/osal.h</itemPath>
@@ -1355,8 +1356,8 @@
         <platform>3</platform>
       </toolsSet>
       <packs>
-        <pack name="CMSIS" vendor="ARM" version="5.9.0"/>
         <pack name="SAME54_DFP" vendor="Microchip" version="3.9.244"/>
+        <pack name="CMSIS" vendor="ARM" version="5.9.0"/>
       </packs>
       <ScriptingSettings>
       </ScriptingSettings>
