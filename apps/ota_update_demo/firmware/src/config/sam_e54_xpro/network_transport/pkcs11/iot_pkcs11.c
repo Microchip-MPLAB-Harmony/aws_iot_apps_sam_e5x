@@ -87,8 +87,8 @@ CK_RV xGetSlotList( CK_SLOT_ID ** ppxSlotId,
  *
  *  \return CKR_OK or PKCS #11 error code. (PKCS #11 error codes are positive).
  */
-CK_RV prvOpenSession( CK_SESSION_HANDLE * pxSession,
-                      CK_SLOT_ID xSlotId )
+static CK_RV prvOpenSession( CK_SESSION_HANDLE * pxSession,
+                             CK_SLOT_ID xSlotId )
 {
     CK_RV xResult;
     CK_FUNCTION_LIST_PTR pxFunctionList;
@@ -190,7 +190,7 @@ CK_RV xInitializePkcs11Token( void )
             xTokenFlags = pxTokenInfo->flags;
         }
 
-        if( ( CKR_OK == xResult ) && !( CKF_TOKEN_INITIALIZED & xTokenFlags ) )
+        if( ( CKR_OK == xResult ) && (( CKF_TOKEN_INITIALIZED & xTokenFlags ) == 0UL) )
         {
             /* Initialize the token if it is not already. */
             xResult = pxFunctionList->C_InitToken( pxSlotId[ 0 ],
@@ -287,24 +287,23 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
 {
     CK_RV xResult = CKR_OK;
     CK_ULONG ulCount = 0;
-    CK_BBOOL xFindInit = CK_FALSE;
     CK_FUNCTION_LIST_PTR pxFunctionList;
-
-#if 0 
-    CK_ATTRIBUTE xTemplate[ 2 ] =
+    
+    union 
     {
-        { CKA_LABEL, ( char * ) pcLabelName, strlen( pcLabelName )     },
-        { CKA_CLASS, &xClass,                sizeof( CK_OBJECT_CLASS ) }
-    };
-#else
+        const char * cptr;
+        void * ptr;
+    }U_C_2_VOID ;
+    
+    U_C_2_VOID.cptr = pcLabelName;
+
     CK_KEY_TYPE keyType = CKK_ECDSA;
     CK_ATTRIBUTE xTemplate[] =
     {
         { CKA_CLASS, &xClass,                sizeof( CK_OBJECT_CLASS ) },
         {CKA_KEY_TYPE, &keyType, sizeof(keyType)},
-        { CKA_LABEL, ( char * ) pcLabelName, strlen( pcLabelName )     }
+        { CKA_LABEL, U_C_2_VOID.ptr, strlen( pcLabelName )     }
     };
-#endif
 
     xResult = C_GetFunctionList( &pxFunctionList );
 
@@ -322,7 +321,6 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
 
     if( CKR_OK == xResult )
     {
-        xFindInit = CK_TRUE;
         /* Find the first matching object, if any. */
         xResult = pxFunctionList->C_FindObjects( xSession,
                                                  pxHandle,
@@ -330,7 +328,7 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
                                                  &ulCount );
     }
 
-    if( ( CKR_OK == xResult ) && ( CK_TRUE == xFindInit ) )
+    if( CKR_OK == xResult )
     {
         /* Indicate to the module that the we're done looking for the indicated
          * type of object. */
@@ -347,7 +345,7 @@ CK_RV xFindObjectWithLabelAndClass( CK_SESSION_HANDLE xSession,
 
 /*-----------------------------------------------------------*/
 
-CK_RV vAppendSHA256AlgorithmIdentifierSequence( uint8_t * x32ByteHashedMessage,
+CK_RV vAppendSHA256AlgorithmIdentifierSequence( const uint8_t * x32ByteHashedMessage,
                                                 uint8_t * x51ByteHashOidBuffer )
 {
     CK_RV xResult = CKR_OK;
@@ -360,8 +358,8 @@ CK_RV vAppendSHA256AlgorithmIdentifierSequence( uint8_t * x32ByteHashedMessage,
 
     if( xResult == CKR_OK )
     {
-        (void)memcpy( x51ByteHashOidBuffer, xOidSequence, sizeof( xOidSequence ) ); //unused return value
-        (void)memcpy( &x51ByteHashOidBuffer[ sizeof( xOidSequence ) ], x32ByteHashedMessage, 32 ); //unused return value
+        (void)memcpy( x51ByteHashOidBuffer, xOidSequence, sizeof( xOidSequence ) ); /* unused return value */
+        (void)memcpy( &x51ByteHashOidBuffer[ sizeof( xOidSequence ) ], x32ByteHashedMessage, 32 ); /* unused return value */
     }
 
     return xResult;

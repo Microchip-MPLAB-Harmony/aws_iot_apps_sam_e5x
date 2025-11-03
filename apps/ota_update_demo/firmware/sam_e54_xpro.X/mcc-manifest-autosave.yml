@@ -2,15 +2,15 @@
 
 manifest_file_version: 1.0.0
 project: ota_update_demo
-creation_date: 2025-10-27T14:11:08.209+05:30[Asia/Calcutta]
+creation_date: 2025-11-03T19:55:07.586+05:30[Asia/Calcutta]
 operating_system: Windows 11
 mcc_mode: IDE
 mcc_mode_version: v6.25
 device_name: ATSAME54P20A
 compiler: XC32 5.00
-mcc_version: 5.6.2
-mcc_core_version: 5.8.2
-content_manager_version: 6.0.2
+mcc_version: 5.6.3
+mcc_core_version: 5.8.3
+content_manager_version: 6.0.3
 is_mcc_offline: false
 is_using_prerelease_versions: false
 mcc_content_registries: https://registry.npmjs.org/
@@ -31,7 +31,7 @@ modules:
 - {name: core, type: HARMONY, version: v3.15.5}
 - {name: Device-Shadow-for-AWS-IoT-embedded-sdk, type: HARMONY, version: v1.4.1}
 - {name: CMSIS_5, type: HARMONY, version: 5.9.0}
-- {name: net, type: HARMONY, version: v3.14.3}
+- {name: net, type: HARMONY, version: v3.14.4}
 - {name: FreeRTOS-Plus-TCP, type: HARMONY, version: V4.2.2}
 - {name: bsp, type: HARMONY, version: v3.23.0}
 - {name: coreMQTT-Agent, type: HARMONY, version: v1.3.1}

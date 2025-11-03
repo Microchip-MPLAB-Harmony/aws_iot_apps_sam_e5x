@@ -46,17 +46,5 @@ CK_RV xPKCS11_initMbedtlsPkContext( mbedtls_pk_context * pxMbedtlsPkCtx,
                                     CK_SESSION_HANDLE xSessionHandle,
                                     CK_OBJECT_HANDLE xPkHandle );
 
-/**
- * @brief Callback to generate random data with the PKCS11 API.
- *
- * @param[in] pvCtx void pointer to a PKCS11 Session handle.
- * @param[in] pucRandom Byte array to fill with random data.
- * @param[in] xRandomLength Length of byte array.
- *
- * @return 0 on success.
- */
-int lMbedCryptoRngCallbackPKCS11( void * pvCtx,
-                                  unsigned char * pucOutput,
-                                  size_t uxLen );
 
 #endif /* MBEDTLS_PKCS11_H */

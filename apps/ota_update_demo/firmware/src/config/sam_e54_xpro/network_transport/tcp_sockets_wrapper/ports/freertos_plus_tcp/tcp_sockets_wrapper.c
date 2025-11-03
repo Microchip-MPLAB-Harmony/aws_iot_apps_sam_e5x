@@ -48,17 +48,12 @@
     #define LIBRARY_LOG_LEVEL    LOG_INFO
 #endif
 
-//extern void vLoggingPrintf( const char * pcFormatString,
-//                            ... );
-
 #include "logging_stack.h"
 
 /* Standard includes. */
 #include <string.h>
 
 /* TCP Sockets Wrapper include.*/
-/* Let sockets wrapper know that Socket_t is defined already. */
-#define SOCKET_T_TYPEDEFED
 #include "tcp_sockets_wrapper.h"
 
 /**
@@ -238,7 +233,7 @@ void TCP_Sockets_Disconnect( Socket_t tcpSocket )
  */
 int32_t TCP_Sockets_Send( Socket_t xSocket,
                           const void * pvBuffer,
-                          size_t xBufferLength )
+                          size_t xDataLength )
 {
     BaseType_t xSendStatus;
     int xReturnStatus = TCP_SOCKETS_ERRNO_ERROR;
@@ -246,7 +241,7 @@ int32_t TCP_Sockets_Send( Socket_t xSocket,
     configASSERT( (BaseType_t)(xSocket != NULL) );
     configASSERT( (BaseType_t)(pvBuffer != NULL) );
 
-    xSendStatus = FreeRTOS_send( xSocket, pvBuffer, xBufferLength, 0 );
+    xSendStatus = FreeRTOS_send( xSocket, pvBuffer, xDataLength, 0 );
 
     switch( xSendStatus )
     {

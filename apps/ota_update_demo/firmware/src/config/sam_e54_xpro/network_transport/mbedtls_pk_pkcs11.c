@@ -71,6 +71,8 @@
 /* PKCS11 Includes */
 #include "pkcs11t.h"
 
+#include "mbedtls_pkcs11.h"
+
 /*-----------------------------------------------------------*/
 
 typedef struct P11PkCtx
@@ -110,7 +112,7 @@ static void * p11_ecdsa_ctx_alloc( void );
  * @param xPkHandle The CK_OBJECT_HANDLE for the target private key.
  * @return CKR_OK on success
  */
-static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pxMbedtlsPkCtx,
+static CK_RV p11_ecdsa_ctx_init( void * pvMbedtlsPkCtx,
                                  CK_FUNCTION_LIST_PTR pxFunctionList,
                                  CK_SESSION_HANDLE xSessionHandle,
                                  CK_OBJECT_HANDLE xPkHandle );
@@ -144,7 +146,7 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
                            unsigned char * pucSig,
                            size_t xSigBufferSize,
                            size_t * pxSigLen,
-                           int ( * plRng )( void *, unsigned char *, size_t ),
+                           int ( * plRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                            void * pvRng );
 
 /**
@@ -187,7 +189,7 @@ static int p11_ecdsa_verify( mbedtls_pk_context * pxMbedtlsPkCtx,
 
 static int p11_ecdsa_check_pair( mbedtls_pk_context * pvPub,
                                  mbedtls_pk_context * pxMbedtlsPkCtx,
-                                 int ( * lFRng )( void *, unsigned char *, size_t ),
+                                 int ( * lFRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                                  void * pvPRng );
 
 static void p11_ecdsa_debug( mbedtls_pk_context * pxMbedtlsPkCtx,
@@ -205,7 +207,7 @@ static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
 /**
  * @brief mbedtls_pk_info_t struct for PKCS#11 ECDSA operations.
  */
-mbedtls_pk_info_t mbedtls_pkcs11_pk_ecdsa =
+static mbedtls_pk_info_t mbedtls_pkcs11_pk_ecdsa =
 {
     .type               = MBEDTLS_PK_ECKEY,
     .name               = "PKCS#11",
@@ -231,7 +233,7 @@ mbedtls_pk_info_t mbedtls_pkcs11_pk_ecdsa =
 
 /*-----------------------------------------------------------*/
 
-static size_t p11_rsa_get_bitlen( mbedtls_pk_context * ctx );
+static size_t p11_rsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx );
 
 static int p11_rsa_can_do( mbedtls_pk_type_t xType );
 
@@ -243,23 +245,23 @@ static int p11_rsa_verify( mbedtls_pk_context * pxMbedtlsPkCtx,
                            size_t xSigLen );
 
 static int p11_rsa_sign( mbedtls_pk_context * pk,
-                         mbedtls_md_type_t md_alg,
-                         const unsigned char * hash,
-                         size_t hash_len,
-                         unsigned char * sig,
-                         size_t sig_size,
-                         size_t * sig_len,
-                         int ( * f_rng )( void *, unsigned char *, size_t ),
-                         void * p_rng );
+                         mbedtls_md_type_t xMdAlg,
+                         const unsigned char * pucHash,
+                         size_t xHashLen,
+                         unsigned char * pucSig,
+                         size_t xSigBufferSize,
+                         size_t * pxSigLen,
+                         int ( * plRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
+                         void * pvRng );
 
 static int p11_rsa_check_pair( mbedtls_pk_context * pvPub,
                                mbedtls_pk_context * pxMbedtlsPkCtx,
-                               int ( * lFRng )( void *, unsigned char *, size_t ),
+                               int ( * lFRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                                void * pvPRng );
 
 static void * p11_rsa_ctx_alloc( void );
 
-static CK_RV p11_rsa_ctx_init( mbedtls_pk_context * pk,
+static CK_RV p11_rsa_ctx_init( void * pvPk,
                                CK_FUNCTION_LIST_PTR pxFunctionList,
                                CK_SESSION_HANDLE xSessionHandle,
                                CK_OBJECT_HANDLE xPkHandle );
@@ -274,7 +276,7 @@ static void p11_rsa_debug( mbedtls_pk_context * pxMbedtlsPkCtx,
 /**
  * @brief mbedtls_pk_info_t struct for PKCS#11 RSA operations.
  */
-mbedtls_pk_info_t mbedtls_pkcs11_pk_rsa =
+static mbedtls_pk_info_t mbedtls_pkcs11_pk_rsa =
 {
     .type               = MBEDTLS_PK_RSA,
     .name               = "PKCS#11",
@@ -440,13 +442,13 @@ static void p11_ecdsa_ctx_free( void * pvCtx )
 
 /*-----------------------------------------------------------*/
 
-static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pk,
+static CK_RV p11_ecdsa_ctx_init( void * pvMbedtlsPkCtx,
                                  CK_FUNCTION_LIST_PTR pxFunctionList,
                                  CK_SESSION_HANDLE xSessionHandle,
                                  CK_OBJECT_HANDLE xPkHandle )
 {
     CK_RV xResult = CKR_OK;
-    P11EcDsaCtx_t * pxP11EcDsaCtx = ( P11EcDsaCtx_t * ) pk;
+    P11EcDsaCtx_t * pxP11EcDsaCtx = ( P11EcDsaCtx_t * ) pvMbedtlsPkCtx;
     mbedtls_ecdsa_context * pxMbedEcDsaCtx = NULL;
 
     configASSERT( (BaseType_t)(pxFunctionList != NULL) );
@@ -561,7 +563,7 @@ static CK_RV p11_ecdsa_ctx_init( mbedtls_pk_context * pk,
 static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
                                            const unsigned char * pucStart,
                                            const unsigned char * pucOctetStr,
-                                           size_t uxOctetStrLen )
+                                           size_t xOctetStrLen )
 {
     size_t uxRequiredLen = 0;
     int lReturn = 0;
@@ -569,19 +571,19 @@ static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
     /* Check if zero byte is needed at beginning */
     if( pucOctetStr[ 0 ] > 0x7FU )
     {
-        uxRequiredLen = uxOctetStrLen + 1U;
+        uxRequiredLen = xOctetStrLen + 1U;
     }
     else
     {
-        uxRequiredLen = uxOctetStrLen;
+        uxRequiredLen = xOctetStrLen;
     }
 
     if( ( *ppucPosition - uxRequiredLen ) >= pucStart )
     {
-        *ppucPosition = *ppucPosition - uxOctetStrLen;
+        *ppucPosition = *ppucPosition - xOctetStrLen;
 
         /* Copy octet string */
-        ( void ) memcpy( *ppucPosition, pucOctetStr, uxOctetStrLen );
+        ( void ) memcpy( *ppucPosition, pucOctetStr, xOctetStrLen );
 
         /* Prepend additional byte if necessary */
         if( pucOctetStr[ 0 ] > 0x7FU )
@@ -600,7 +602,18 @@ static int prvASN1WriteBigIntFromOctetStr( unsigned char ** ppucPosition,
 
         if( lReturn > 0 )
         {
-            lReturn = ( size_t ) lReturn + uxRequiredLen;
+            size_t xTempSum = (size_t) lReturn + uxRequiredLen;
+
+            /* Check for potential overflow before converting back to int */
+            if (xTempSum > (size_t)INT_MAX)
+            {
+                /* Handle overflow safely (MISRA: define deterministic behaviour) */
+                lReturn = -1;
+            }
+            else
+            {
+                lReturn = (int)xTempSum;
+            }
         }
     }
 
@@ -653,7 +666,7 @@ static int prvEcdsaSigToASN1InPlace( unsigned char * pucSig,
     {
         uxLen += ( size_t ) lReturn;
         lReturn = mbedtls_asn1_write_tag( &pucPosition, pucTempBuf,
-                                          MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE );
+                                          (unsigned)MBEDTLS_ASN1_CONSTRUCTED | (unsigned)MBEDTLS_ASN1_SEQUENCE );
     }
 
     if( lReturn > 0 )
@@ -684,7 +697,7 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
                            unsigned char * pucSig,
                            size_t xSigBufferSize,
                            size_t * pxSigLen,
-                           int ( * plRng )( void *, unsigned char *, size_t ),
+                           int ( * plRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                            void * pvRng )
 {
     CK_RV xResult = CKR_OK;
@@ -702,8 +715,12 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
 
     /* Unused parameters. */
     ( void ) ( xMdAlg );
-    ( void ) ( plRng );
     ( void ) ( pvRng );
+    
+    if ( plRng != NULL )
+    {
+        /* do nothing */
+    }
 
     configASSERT( (BaseType_t)(pucSig != NULL) );
     configASSERT( (BaseType_t)(xSigBufferSize > 0U) );
@@ -712,8 +729,8 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
     
     if ( (xHashLen <= 0U) || (xHashLen > (unsigned)MBEDTLS_MD_MAX_SIZE) )
     {
-        lFinalResult = -1; 
-        configASSERT( false );
+        lFinalResult = -1;
+        configASSERT( (BaseType_t)pdFALSE );
     }
     else
     {
@@ -769,7 +786,7 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
 
 static size_t p11_ecdsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx )
 {
-    configASSERT( mbedtls_ecdsa_info.get_bitlen );
+    configASSERT( (BaseType_t)(mbedtls_ecdsa_info.get_bitlen != NULL) );
 
     return mbedtls_ecdsa_info.get_bitlen( ( mbedtls_pk_context * ) pxMbedtlsPkCtx );
 }
@@ -778,7 +795,7 @@ static size_t p11_ecdsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx )
 
 static int p11_ecdsa_can_do( mbedtls_pk_type_t xType )
 {
-    return( xType == MBEDTLS_PK_ECDSA );
+    return (int)(xType == MBEDTLS_PK_ECDSA);
 }
 
 /*-----------------------------------------------------------*/
@@ -790,7 +807,7 @@ static int p11_ecdsa_verify( mbedtls_pk_context * pxMbedtlsPkCtx,
                              const unsigned char * pucSig,
                              size_t xSigLen )
 {
-    configASSERT( mbedtls_ecdsa_info.verify_func );
+    configASSERT( (BaseType_t)(mbedtls_ecdsa_info.verify_func != NULL) );
 
     return mbedtls_ecdsa_info.verify_func( pxMbedtlsPkCtx,
                                            xMdAlg,
@@ -802,17 +819,22 @@ static int p11_ecdsa_verify( mbedtls_pk_context * pxMbedtlsPkCtx,
 
 static int p11_ecdsa_check_pair( mbedtls_pk_context * pvPub,
                                  mbedtls_pk_context * pxMbedtlsPkCtx,
-                                 int ( * lFRng )( void *, unsigned char *, size_t ),
+                                 int ( * lFRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                                  void * pvPRng )
 {
     P11EcDsaCtx_t * pxP11PrvKey = ( P11EcDsaCtx_t * ) pxMbedtlsPkCtx->pk_ctx;
 
-    mbedtls_ecp_keypair * pxPubKey = ( mbedtls_ecp_keypair * ) pvPub;
+    mbedtls_ecp_keypair * pxPubKey = mbedtls_pk_ec( *pvPub );
+    configASSERT( (BaseType_t)(pxPubKey != NULL) );
+    
     mbedtls_ecp_keypair * pxPrvKey = &( pxP11PrvKey->xMbedEcDsaCtx );
 
     int lResult = 0;
 
-    ( void ) lFRng;
+    if ( lFRng != NULL )
+    {
+        /* do nothing */
+    }
     ( void ) pvPRng;
 
     if( ( pxPubKey == NULL ) || ( pxPrvKey == NULL ) )
@@ -878,7 +900,7 @@ static int p11_ecdsa_check_pair( mbedtls_pk_context * pvPub,
 static void p11_ecdsa_debug( mbedtls_pk_context * pxMbedtlsPkCtx,
                              mbedtls_pk_debug_item * pxItems )
 {
-    configASSERT( mbedtls_ecdsa_info.debug_func );
+    configASSERT( (BaseType_t)(mbedtls_ecdsa_info.debug_func != NULL) );
 
     mbedtls_ecdsa_info.debug_func( ( mbedtls_pk_context * ) pxMbedtlsPkCtx, pxItems );
 }
@@ -887,7 +909,7 @@ static void p11_ecdsa_debug( mbedtls_pk_context * pxMbedtlsPkCtx,
 
 static size_t p11_rsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx )
 {
-    configASSERT( mbedtls_rsa_info.get_bitlen );
+    configASSERT( (BaseType_t)(mbedtls_rsa_info.get_bitlen != NULL) );
 
     return mbedtls_rsa_info.get_bitlen( ( mbedtls_pk_context * ) pxMbedtlsPkCtx );
 }
@@ -896,7 +918,7 @@ static size_t p11_rsa_get_bitlen( mbedtls_pk_context * pxMbedtlsPkCtx )
 
 static int p11_rsa_can_do( mbedtls_pk_type_t xType )
 {
-    return( ( xType == MBEDTLS_PK_RSA ) || ( xType == MBEDTLS_PK_RSASSA_PSS ) );
+    return (int)(( xType == MBEDTLS_PK_RSA ) || ( xType == MBEDTLS_PK_RSASSA_PSS ));
 }
 
 /*-----------------------------------------------------------*/
@@ -908,7 +930,7 @@ static int p11_rsa_verify( mbedtls_pk_context * pxMbedtlsPkCtx,
                            const unsigned char * pucSig,
                            size_t xSigLen )
 {
-    configASSERT( mbedtls_rsa_info.verify_func );
+    configASSERT( (BaseType_t)(mbedtls_rsa_info.verify_func != NULL) );
 
     return mbedtls_rsa_info.verify_func( pxMbedtlsPkCtx,
                                          xMdAlg,
@@ -925,7 +947,7 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
                          unsigned char * pucSig,
                          size_t xSigBufferSize,
                          size_t * pxSigLen,
-                         int ( * plRng )( void *, unsigned char *, size_t ),
+                         int ( * plRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                          void * pvRng )
 {
     CK_RV xResult = CKR_OK;
@@ -944,7 +966,10 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
     };
 
     /* Unused parameters. */
-    ( void ) ( plRng );
+    if ( plRng != NULL )
+    {
+        /* do nothing */
+    }
     ( void ) ( pvRng );
 
     configASSERT( (BaseType_t)(pucSig != NULL) );
@@ -973,7 +998,7 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
 
     if( xResult == CKR_OK )
     {
-        xResult = vAppendSHA256AlgorithmIdentifierSequence( ( uint8_t * ) pucHash, pxToBeSigned );
+        xResult = vAppendSHA256AlgorithmIdentifierSequence( ( const uint8_t * ) pucHash, pxToBeSigned );
     }
 
     if( CKR_OK == xResult )
@@ -1010,10 +1035,10 @@ static int p11_rsa_sign( mbedtls_pk_context * pk,
 
 static int p11_rsa_check_pair( mbedtls_pk_context * pvPub,
                                mbedtls_pk_context * pxMbedtlsPkCtx,
-                               int ( * lFRng )( void *, unsigned char *, size_t ),
+                               int ( * lFRng )( void * pvContext, unsigned char * pucOutArray, size_t xOutArraySize),
                                void * pvPRng )
 {
-    configASSERT( mbedtls_rsa_info.check_pair_func );
+    configASSERT( (BaseType_t)(mbedtls_rsa_info.check_pair_func != NULL) );
 
     return mbedtls_rsa_info.check_pair_func( ( void * ) pvPub,
                                              ( mbedtls_pk_context * ) pxMbedtlsPkCtx,
@@ -1046,13 +1071,13 @@ static void * p11_rsa_ctx_alloc( void )
 
 /*-----------------------------------------------------------*/
 
-static CK_RV p11_rsa_ctx_init( mbedtls_pk_context * pk,
+static CK_RV p11_rsa_ctx_init( void * pvPk,
                                CK_FUNCTION_LIST_PTR pxFunctionList,
                                CK_SESSION_HANDLE xSessionHandle,
                                CK_OBJECT_HANDLE xPkHandle )
 {
     CK_RV xResult = CKR_OK;
-    P11RsaCtx_t * pxP11RsaCtx = ( P11RsaCtx_t * ) pk;
+    P11RsaCtx_t * pxP11RsaCtx = ( P11RsaCtx_t * ) pvPk;
     mbedtls_rsa_context * pxMbedRsaCtx = NULL;
 
     configASSERT( (BaseType_t)(pxFunctionList != NULL) );
@@ -1068,22 +1093,25 @@ static CK_RV p11_rsa_ctx_init( mbedtls_pk_context * pk,
         xResult = CKR_FUNCTION_FAILED;
     }
 
-    CK_ATTRIBUTE pxAttrs[ 8 ] =
+    if( xResult == CKR_OK )
     {
-        { .type = CKA_MODULUS,          .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->N )  },
-        { .type = CKA_PUBLIC_EXPONENT,  .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->E )  },
-        { .type = CKA_PRIME_1,          .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->P )  },
-        { .type = CKA_PRIME_2,          .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->Q )  },
-        { .type = CKA_PRIVATE_EXPONENT, .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->D )  },
-        { .type = CKA_EXPONENT_1,       .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->DP ) },
-        { .type = CKA_EXPONENT_2,       .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->DQ ) },
-        { .type = CKA_COEFFICIENT,      .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->QP ) },
-    };
+        CK_ATTRIBUTE pxAttrs[ 8 ] =
+        {
+            { .type = CKA_MODULUS,          .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->N )  },
+            { .type = CKA_PUBLIC_EXPONENT,  .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->E )  },
+            { .type = CKA_PRIME_1,          .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->P )  },
+            { .type = CKA_PRIME_2,          .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->Q )  },
+            { .type = CKA_PRIVATE_EXPONENT, .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->D )  },
+            { .type = CKA_EXPONENT_1,       .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->DP ) },
+            { .type = CKA_EXPONENT_2,       .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->DQ ) },
+            { .type = CKA_COEFFICIENT,      .ulValueLen = sizeof( mbedtls_mpi ), .pValue = &( pxMbedRsaCtx->QP ) },
+        };
 
-    xResult = pxFunctionList->C_GetAttributeValue( xSessionHandle,
-                                                   xPkHandle,
-                                                   pxAttrs,
-                                                   sizeof( pxAttrs ) / sizeof( CK_ATTRIBUTE ) );
+        xResult = pxFunctionList->C_GetAttributeValue( xSessionHandle,
+                                                       xPkHandle,
+                                                       pxAttrs,
+                                                       sizeof( pxAttrs ) / sizeof( CK_ATTRIBUTE ) );
+    }
 
     if( xResult == CKR_OK )
     {
@@ -1114,7 +1142,7 @@ static void p11_rsa_ctx_free( void * pvCtx )
 static void p11_rsa_debug( mbedtls_pk_context * pxMbedtlsPkCtx,
                            mbedtls_pk_debug_item * pxItems )
 {
-    configASSERT( mbedtls_rsa_info.debug_func );
+    configASSERT( (BaseType_t)(mbedtls_rsa_info.debug_func != NULL) );
 
     mbedtls_rsa_info.debug_func( ( mbedtls_pk_context * ) pxMbedtlsPkCtx, pxItems );
 }

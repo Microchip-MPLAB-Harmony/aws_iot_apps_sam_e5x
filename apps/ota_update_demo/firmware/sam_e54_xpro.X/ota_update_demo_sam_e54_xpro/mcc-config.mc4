@@ -1,6 +1,6 @@
 configVersion: 1.0.0
-coreVersion: 5.8.2
-spaHostVersion: 1.0.0
+coreVersion: 5.8.3
+spaHostVersion: 1.2.0
 device: ATSAME54P20A
 deviceLibrary:
   className: com.microchip.mcc.harmony.Harmony3Library
@@ -68,7 +68,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\sam_e54_xpro\driver\ethphy\drv_extphy_ksz8091.h
   hash: 1efb1441a728bab0ea0a5521e38bd498b01053cd438c299640a47233bc3bbdd7
 - file: ..\src\config\sam_e54_xpro\driver\ethphy\src\drv_ethphy_local.h
-  hash: 61490890ffcc97e0298cd09926042756ecb3b5acaf90afece0b8706dd5f84305
+  hash: e37b4f4d0f165217be78edde0044799a66dd4bc152ba041f04e3c63e0f388962
 - file: ..\src\config\sam_e54_xpro\driver\ethphy\src\dynamic\drv_ethphy.c
   hash: 6fe4940248b04ce0004ca61a543418e2ee507fe97e925e32d18da3e38fda0961
 - file: ..\src\config\sam_e54_xpro\driver\ethphy\src\dynamic\drv_extphy_ksz8091.c
@@ -84,7 +84,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\sam_e54_xpro\driver\gmac\src\dynamic\_gmac_dcpt_lists.h
   hash: eff3dde2f3e2ab4b1ffb4803d46bb7987c74c8a4f4fdedaf518821b986f7fcfc
 - file: ..\src\config\sam_e54_xpro\driver\gmac\src\dynamic\drv_gmac.c
-  hash: 2c9adcce50e5cbd4f84c27c2cdb3a4dccb0f86204b695b6aaa42244fc6201661
+  hash: d098e1909378b2756e8cd3c93d0aceb42ee8651f9905a2e34086bdf155a57ba7
 - file: ..\src\config\sam_e54_xpro\driver\gmac\src\dynamic\drv_gmac_lib.h
   hash: 2512f01fd46a44bf43bf595f31fc94487d4286cc494c986306e04479cf772c57
 - file: ..\src\config\sam_e54_xpro\driver\gmac\src\dynamic\drv_gmac_lib_sam.h
@@ -510,7 +510,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\sam_e54_xpro\library\tcpip\src\tcpip_types.h
   hash: a4821acc65597e3d44da41d8acbcaa26664ef03bcc1fe7b62f60fa6c079a71cd
 - file: ..\src\config\sam_e54_xpro\library\tcpip\tcpip.h
-  hash: 463fccb0fa7b87e8500d75bb781b8bd0e7c91a0ffe9be31804039bedc96a381e
+  hash: ccd6d88a19bbd0bc3f2d49ddc08d6601f7d580c500ed0acfc98697751decc3a8
 - file: ..\src\config\sam_e54_xpro\library\tcpip\tcpip_common_ports.h
   hash: 1471210a67ea8bc70a84a62f7daa78fe5455cf85e808d128dd8fff5335754a4a
 - file: ..\src\config\sam_e54_xpro\library\tcpip\tcpip_ethernet.h
@@ -536,41 +536,45 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\sam_e54_xpro\net_pres\pres\net_pres_socketapiconversion.h
   hash: fea956ce0a826b0123329a90f2b70e13d18f21e08e0ba8f90b661122ac3e3703
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_bio_tcp_sockets_wrapper.c
-  hash: 212be508f2db57dfff429511b9130ed1eecc6f8467fbede4e42857aed339612c
+  hash: 4d91c3029319a1138432a648532c664ae0328163805b85e931f58e0d89e50bc9
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_bio_tcp_sockets_wrapper.h
   hash: 3e5218144284afd068f83a2f8a8d7a9c35d50a291a8728df38c9b1c43d7b3ab7
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_entropy_poll_hw.c
-  hash: c4951ff6048dd186053972891994d412ab8fad62e46294d7f9454194cc4914b7
+  hash: 3a5433f08ece64841501aa46493b0294a066ca66b3a3624a1de73209a1a64325
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_pk_pkcs11.c
-  hash: 2f1915f82733612a35de4b36a0b78b6febcd5db0c0c59c455de55803a8d36e44
+  hash: fbe36d452bab4772be4dc65954f86629fc4be6d11c13d5f7610a286bc117ced7
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_pkcs11.h
-  hash: 7f0bd6c296260f695e0655b9fae325240313ff83f1cf3234c0f0b4ff0dd7df3e
+  hash: 9d0c115675898057a929ee8cf9049e6b21f47e3463cdd93d2faa34263a5d97d9
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_platform_memory.c
-  hash: 0979c8701d2607e2c21c13524c2c0aa306ccbacf3a6873d42d919827df8c4f50
+  hash: 9795a8e8871170a64f3f56c92795b77d62e189744a52881f34a356950b4418a4
+- file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_platform_memory.h
+  hash: 32ddc82e72f28d3078b94adbec1ca8581605ce8a5d94bff7fb6127aaf3151bcd
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_threading\threading_alt.c
   hash: d2475a0e5d6e79fadd9c38f2162cb027cff14b6870e3766c06992f54cb94b2ba
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_threading\threading_alt.h
   hash: efa15cf7fd5b55c32154933b9d0ea6795f5f920231c605e129de3da187670efc
+- file: ..\src\config\sam_e54_xpro\network_transport\network_context_helper.h
+  hash: 36a63d901ae27b844fcdc0925b434a741a90968528c9a157474aed70d0a6683c
 - file: ..\src\config\sam_e54_xpro\network_transport\pkcs11\iot_pkcs11.c
-  hash: 93b62ff8ff91fb850a54fc63ebe4ab4256d54d075890b42f82b930480aee5108
+  hash: f6f2a41bcaf12f1e51a4d40b316518bd9086815678fc715c093cb720c1756a31
 - file: ..\src\config\sam_e54_xpro\network_transport\pkcs11\iot_pkcs11.h
-  hash: 81df5f97e0df484a64238460982737dcf3c6f52dee0a20a8f1a164442b8dba7d
+  hash: 362324b24699b015c3d6ebf629adb5644eee632dd8ed54d9eaf0e12c4fd9748a
 - file: ..\src\config\sam_e54_xpro\network_transport\pkcs11\iot_pkcs11_config.h
-  hash: 0e100c1a96b8bb97f5d416037e0dda7dc1015a483d6b2fae56ee18f7e26000ba
+  hash: 5efbab6d85aeff8745f16b3ee4e5a5df9b086fd606a89cc1bfc619cdabb8ada0
 - file: ..\src\config\sam_e54_xpro\network_transport\pkcs11\iot_pki_utils.h
-  hash: 006acb14d20505e478ec23aed6d0913ab3c3c3d3e8125085ce5ed952fdaa5eb4
+  hash: 6ac628e8022ec95e7a6412f4e9e8284f68c7989437ca53fe52e8108ffb71369a
 - file: ..\src\config\sam_e54_xpro\network_transport\pkcs11\pkcs11_user.c
-  hash: e8905fb2dab4d5559eed7bb283e76d3ce2ff4f6fc011ddde585517dbcf47f37e
+  hash: f7eec6ad1fee0c76ba344ecddbc4a53e2cb8687061258705ef86e5ea7849b3b4
 - file: ..\src\config\sam_e54_xpro\network_transport\tcp_sockets_wrapper\include\tcp_sockets_wrapper.h
-  hash: 1140702f9bd8ee2388061a90be0aacd3303ea496e0e83b345ba72351bed3da40
+  hash: 123acc4521109fc947312142f770475befc6deb545295a250b74d7fec78c07cd
 - file: ..\src\config\sam_e54_xpro\network_transport\tcp_sockets_wrapper\ports\freertos_plus_tcp\sockets_wrapper.c
   hash: cf3079ce55b5b7130f0ffc85606d8094f3b9baa7f53dd659748764ae81164bab
 - file: ..\src\config\sam_e54_xpro\network_transport\tcp_sockets_wrapper\ports\freertos_plus_tcp\sockets_wrapper.h
   hash: 2735576dac6e7e6a07c3c187d78eb8610b8666b8366a1e7ec1d93f222a4df9b1
 - file: ..\src\config\sam_e54_xpro\network_transport\tcp_sockets_wrapper\ports\freertos_plus_tcp\tcp_sockets_wrapper.c
-  hash: f1ecd268a24f11102e55a4b76bbf033193952a83c5781fe2887a244757451d61
+  hash: ac3f5245be4790a9d99f3f75bcef7c5f06e4cf1bcaad66ba0fe43423d1f82445
 - file: ..\src\config\sam_e54_xpro\network_transport\transport_mbedtls_pkcs11.c
-  hash: 53e81e4367c08cd94b9935a1809b20d722e891f43e0916864d4208d13c9bddab
+  hash: 7e6296818565282f61393552ffe22a13574887cb170fe9a0eb641670f461aaca
 - file: ..\src\config\sam_e54_xpro\network_transport\transport_mbedtls_pkcs11.h
   hash: 972e4fc444bdc1669a1ae81a2dcc2b9eb0b8652c375ba9cf2fe8a89524a6d2d0
 - file: ..\src\config\sam_e54_xpro\osal\osal.h
@@ -1312,7 +1316,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\third_party\mbedtls\include\mbedtls\lms.h
   hash: 3c3b10cf1317734444daaf650fd269105e2f224b0f457847ba34e5beeb08fa23
 - file: ..\src\third_party\mbedtls\include\mbedtls\mbedtls_config.h
-  hash: 9a3424aa922cdacb9af3260b2eb51e1eab7a6da4d285eac250fe1de624ecb9de
+  hash: c596a53bfbeb8b964d7e61243efa623309f93f8e5f2d39e70eeea1c71f52185d
 - file: ..\src\third_party\mbedtls\include\mbedtls\md.h
   hash: 3d46e2f111d4bcb0f76794f7526d87034829dc9912e1fae52a0fe57024807b8b
 - file: ..\src\third_party\mbedtls\include\mbedtls\md5.h

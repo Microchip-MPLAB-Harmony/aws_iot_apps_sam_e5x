@@ -79,22 +79,8 @@
 #include "pkcs11.h"
 #include "iot_pki_utils.h"
 
-/*-----------------------------------------------------------*/
-
-bool PKCS11_LOGGED_IN = FALSE;
-
-/**
- * @brief Each compilation unit that consumes the NetworkContext must define it.
- * It should contain a single pointer as seen below whenever the header file
- * of this transport implementation is included to your project.
- *
- * @note When using multiple transports in the same compilation unit,
- *       define this pointer as void *.
- */
-struct NetworkContext
-{
-    TlsTransportParams_t * pParams;
-};
+/* Include network context helper header. */
+#include "network_context_helper.h"
 
 /*-----------------------------------------------------------*/
 
@@ -167,7 +153,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
  *
  * @return Zero on success.
  */
-static int32_t generateRandomBytes( void * pvCtx,
+static int generateRandomBytes( void * pvCtx,
                                     unsigned char * pucRandom,
                                     size_t xRandomLength );
 
@@ -200,6 +186,16 @@ static CK_RV readCertificateIntoContext( SSLContext_t * pSslContext,
 static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
                                    const char * pcLabelName );
 
+/**
+ * @brief Initialize mbedTLS.
+ *
+ * @param[out] entropyContext mbed TLS entropy context for generation of random numbers.
+ * @param[out] ctrDrbgContext mbed TLS CTR DRBG context for generation of random numbers.
+ *
+ * @return #TLS_TRANSPORT_SUCCESS, or #TLS_TRANSPORT_INTERNAL_ERROR.
+ */
+static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyContext,
+                                         mbedtls_ctr_drbg_context * pCtrDrbgContext );
 
 /*-----------------------------------------------------------*/
 
@@ -234,8 +230,8 @@ static void sslContextInit( SSLContext_t * pSslContext )
                               NULL );
     #endif /* MBEDTLS_DEBUG_C */
 
-    (void)xInitializePkcs11Session( &( pSslContext->xP11Session ) ); //unused return value
-    (void)C_GetFunctionList( &( pSslContext->pxP11FunctionList ) ); //unused return value
+    (void)xInitializePkcs11Session( &( pSslContext->xP11Session ) ); /* unused return value */
+    (void)C_GetFunctionList( &( pSslContext->pxP11FunctionList ) ); /* unused return value */
 }
 /*-----------------------------------------------------------*/
 
@@ -248,7 +244,7 @@ static void sslContextFree( SSLContext_t * pSslContext )
     mbedtls_x509_crt_free( &( pSslContext->clientCert ) );
     mbedtls_ssl_config_free( &( pSslContext->config ) );
     mbedtls_pk_free( &( pSslContext->privKey ) );
-    (void)pSslContext->pxP11FunctionList->C_CloseSession( pSslContext->xP11Session ); //unused return value
+    (void)pSslContext->pxP11FunctionList->C_CloseSession( pSslContext->xP11Session ); /* unused return value */
 }
 
 /*-----------------------------------------------------------*/
@@ -322,7 +318,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
         mbedtls_ssl_conf_authmode( &( pTlsTransportParams->sslContext.config ),
                                    MBEDTLS_SSL_VERIFY_REQUIRED );
         mbedtls_ssl_conf_rng( &( pTlsTransportParams->sslContext.config ),
-                              (int (*)(void *, unsigned char *, size_t))generateRandomBytes,
+                              generateRandomBytes,
                               &pTlsTransportParams->sslContext );
         mbedtls_ssl_conf_cert_profile( &( pTlsTransportParams->sslContext.config ),
                                        &( pTlsTransportParams->sslContext.certProfile ) );
@@ -434,7 +430,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
         /* Enable SNI if requested. */
-        if( pNetworkCredentials->disableSni == (int)pdFALSE )
+        if( pNetworkCredentials->disableSni == ( BaseType_t )pdFALSE )
         {
             mbedtlsError = mbedtls_ssl_set_hostname( &( pTlsTransportParams->sslContext.context ),
                                                      pHostName );
@@ -513,7 +509,7 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
 
 /*-----------------------------------------------------------*/
 
-static int32_t generateRandomBytes( void * pvCtx,
+static int generateRandomBytes( void * pvCtx,
                                     unsigned char * pucRandom,
                                     size_t xRandomLength )
 {
@@ -526,9 +522,10 @@ static int32_t generateRandomBytes( void * pvCtx,
     if( xResult != CKR_OK )
     {
         LogError( ( "Failed to generate random bytes from the PKCS #11 module." ) );
+        xResult = CKR_FUNCTION_FAILED;
     }
 
-    return xResult;
+    return ( int )xResult;
 }
 
 /*-----------------------------------------------------------*/
@@ -544,7 +541,7 @@ static CK_RV readCertificateIntoContext( SSLContext_t * pSslContext,
 
     /* Get the handle of the certificate. */
     xResult = xFindObjectWithLabelAndClass( pSslContext->xP11Session,
-                                            ( char * ) pcLabelName,
+                                            pcLabelName,
                                             strnlen( pcLabelName,
                                                      pkcs11configMAX_LABEL_LENGTH ),
                                             xClass,
@@ -590,9 +587,17 @@ static CK_RV readCertificateIntoContext( SSLContext_t * pSslContext,
     /* Decode the certificate. */
     if( CKR_OK == xResult )
     {
-        xResult = mbedtls_x509_crt_parse( pxCertificateContext,
+        int xCertificateParseStatus = mbedtls_x509_crt_parse( pxCertificateContext,
                                           ( const unsigned char * ) xTemplate.pValue,
                                           xTemplate.ulValueLen );
+        if (xCertificateParseStatus != 0)
+        {
+            xResult = CKR_FUNCTION_FAILED;
+        }
+        else
+        {
+            xResult = CKR_OK;
+        }
     }
 
     /* Free memory. */
@@ -620,12 +625,9 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     CK_ULONG xCount = 0;
 
     /* Get the PKCS #11 module/token slot count. */
-    if( CKR_OK == xResult )
-    {
-        xResult = ( BaseType_t ) pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
-                                                                          NULL,
-                                                                          &xCount );
-    }
+        xResult = pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
+                                                           NULL,
+                                                           &xCount );
 
     /* Allocate memory to store the token slots. */
     if( CKR_OK == xResult )
@@ -641,16 +643,16 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     /* Get all of the available private key slot identities. */
     if( CKR_OK == xResult )
     {
-        xResult = ( BaseType_t ) pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
-                                                                          pxSlotIds,
-                                                                          &xCount );
+        xResult = pxCtx->pxP11FunctionList->C_GetSlotList( CK_TRUE,
+                                                           pxSlotIds,
+                                                           &xCount );
     }
     
     if( CKR_OK == xResult )
     {
         /* Get the handle of the device private key. */
         xResult = xFindObjectWithLabelAndClass( pxCtx->xP11Session,
-                                                ( char * ) pcLabelName,
+                                                pcLabelName,
                                                 strnlen( pcLabelName,
                                                          pkcs11configMAX_LABEL_LENGTH ),
                                                 CKO_PRIVATE_KEY,
@@ -676,7 +678,7 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
     return xResult;
 }
 
-//To be used by aws_cloud
+//To be used by aws_iot
 static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyContext,
                                          mbedtls_ctr_drbg_context * pCtrDrbgContext )
 {
@@ -685,47 +687,34 @@ static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyConte
 
     #if defined( MBEDTLS_THREADING_ALT )
         /* Set the mutex functions for mbed TLS thread safety. */
-        (void)mbedtls_platform_threading_init(); //unused return value
+        (void)mbedtls_platform_threading_init(); /* unused return value */
     #endif
 
     /* Initialize contexts for random number generation. */
     mbedtls_entropy_init( pEntropyContext );
     mbedtls_ctr_drbg_init( pCtrDrbgContext );
 
+    /* Seed the random number generator. */
+    mbedtlsError = mbedtls_ctr_drbg_seed( pCtrDrbgContext,
+                                          mbedtls_entropy_func,
+                                          pEntropyContext,
+                                          NULL,
+                                          0 );
+
     if( mbedtlsError != 0 )
     {
-        LogError( ( "Failed to add entropy source: mbedTLSError= %s : %s.",
+        LogError( ( "Failed to seed PRNG: mbedTLSError= %s : %s.",
                     mbedtlsHighLevelCodeOrDefault( mbedtlsError ),
                     mbedtlsLowLevelCodeOrDefault( mbedtlsError ) ) );
         returnStatus = TLS_TRANSPORT_INTERNAL_ERROR;
     }
-
-    if( returnStatus == TLS_TRANSPORT_SUCCESS )
-    {
-        /* Seed the random number generator. */
-        mbedtlsError = mbedtls_ctr_drbg_seed( pCtrDrbgContext,
-                                              mbedtls_entropy_func,
-                                              pEntropyContext,
-                                              NULL,
-                                              0 );
-
-        if( mbedtlsError != 0 )
-        {
-            LogError( ( "Failed to seed PRNG: mbedTLSError= %s : %s.",
-                        mbedtlsHighLevelCodeOrDefault( mbedtlsError ),
-                        mbedtlsLowLevelCodeOrDefault( mbedtlsError ) ) );
-            returnStatus = TLS_TRANSPORT_INTERNAL_ERROR;
-        }
-    }
-
-    if( returnStatus == TLS_TRANSPORT_SUCCESS )
+    else
     {
         LogDebug( ( "Successfully initialized mbedTLS." ) );
     }
 
     return returnStatus;
 }
-/*-----------------------------------------------------------*/
 
 /*-----------------------------------------------------------*/
 
@@ -739,7 +728,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     TlsTransportParams_t * pTlsTransportParams = NULL;
     TlsTransportStatus_t returnStatus = TLS_TRANSPORT_SUCCESS;
     BaseType_t socketStatus = 0;
-    BaseType_t isSocketConnected = pdFALSE;
+    BaseType_t isSocketConnected = ( BaseType_t )pdFALSE;
 
     if( ( pNetworkContext == NULL ) ||
         ( pNetworkContext->pParams == NULL ) ||
@@ -790,7 +779,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
 /* Initialize mbedtls. */
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
-        isSocketConnected = pdTRUE;
+        isSocketConnected = ( BaseType_t )pdTRUE;
 
         returnStatus = initMbedtls( &( pTlsTransportParams->sslContext.entropyContext ),
                                     &( pTlsTransportParams->sslContext.ctrDrbgContext ) );
@@ -799,7 +788,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     /* Perform TLS handshake. */
     if( returnStatus == TLS_TRANSPORT_SUCCESS )
     {
-        isSocketConnected = pdTRUE;
+        isSocketConnected = ( BaseType_t )pdTRUE;
 
         returnStatus = tlsSetup( pNetworkContext, pHostName, pNetworkCredentials );
     }
@@ -807,7 +796,7 @@ TlsTransportStatus_t TLS_FreeRTOS_Connect( NetworkContext_t * pNetworkContext,
     /* Clean up on failure. */
     if( returnStatus != TLS_TRANSPORT_SUCCESS )
     {
-        if( isSocketConnected == (int)pdTRUE )
+        if( isSocketConnected == ( BaseType_t )pdTRUE )
         {
             TCP_Sockets_Disconnect( pTlsTransportParams->tcpSocket );
             pTlsTransportParams->tcpSocket = NULL;

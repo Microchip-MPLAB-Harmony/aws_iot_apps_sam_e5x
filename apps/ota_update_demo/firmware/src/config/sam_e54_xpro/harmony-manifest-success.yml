@@ -4,13 +4,13 @@
 
 
 project: ota_update_demo
-creation_date: 2025-10-27T14:05:31.549+05:30[Asia/Calcutta]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
+creation_date: 2025-11-03T19:52:46.727+05:30[Asia/Calcutta]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
 operating_system: Windows 11
 mcc_mode: IDE            # [IDE|Standalone|Headless]
-mcc_version: v5.6.2
-mcc_core_version: v5.8.2
+mcc_version: v5.6.3
+mcc_core_version: v5.8.3
 mplabx_version: v6.25        # if MPLAB X plugin only
-harmony_version: v5.6.2
+harmony_version: v5.6.3
 compiler: XC32 5.00
 
 modules:
@@ -27,7 +27,7 @@ modules:
     - {name: "core", version: "v3.15.5"}
     - {name: "Device-Shadow-for-AWS-IoT-embedded-sdk", version: "v1.4.1"}
     - {name: "CMSIS_5", version: "5.9.0"}
-    - {name: "net", version: "v3.14.3"}
+    - {name: "net", version: "v3.14.4"}
     - {name: "FreeRTOS-Plus-TCP", version: "V4.2.2"}
     - {name: "bsp", version: "v3.23.0"}
     - {name: "coreMQTT-Agent", version: "v1.3.1"}
