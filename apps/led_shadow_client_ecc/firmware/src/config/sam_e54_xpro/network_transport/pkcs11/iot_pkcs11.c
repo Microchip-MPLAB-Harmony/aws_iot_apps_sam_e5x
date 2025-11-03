@@ -358,8 +358,8 @@ CK_RV vAppendSHA256AlgorithmIdentifierSequence( const uint8_t * x32ByteHashedMes
 
     if( xResult == CKR_OK )
     {
-        (void)memcpy( x51ByteHashOidBuffer, xOidSequence, sizeof( xOidSequence ) ); //unused return value
-        (void)memcpy( &x51ByteHashOidBuffer[ sizeof( xOidSequence ) ], x32ByteHashedMessage, 32 ); //unused return value
+        (void)memcpy( x51ByteHashOidBuffer, xOidSequence, sizeof( xOidSequence ) ); /* unused return value */
+        (void)memcpy( &x51ByteHashOidBuffer[ sizeof( xOidSequence ) ], x32ByteHashedMessage, 32 ); /* unused return value */
     }
 
     return xResult;
