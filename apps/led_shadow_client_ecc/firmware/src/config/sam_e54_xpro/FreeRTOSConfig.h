@@ -395,7 +395,7 @@
 /* Prevent C specific syntax being included in assembly files. */
 #ifndef __LANGUAGE_ASSEMBLY
     void vAssertCalled( const char *pcFileName, unsigned long ulLine );
-    #define configASSERT( x ) if( ( x ) == 0 ){ vAssertCalled( __FILE__, __LINE__ ); } else{ } 
+    #define configASSERT( x ) if( ( x ) == 0 ) vAssertCalled( __FILE__, __LINE__ )
 #endif
     
     
