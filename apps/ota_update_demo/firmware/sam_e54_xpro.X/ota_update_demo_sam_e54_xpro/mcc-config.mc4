@@ -52,7 +52,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\sam_e54_xpro\configuration.h
   hash: 7355379784cc5828e4a64b91168d90aba47df1d261da842692e27b9b9459d6a1
 - file: ..\src\config\sam_e54_xpro\definitions.h
-  hash: 7c9b123024dd4dec7d5f4bad2514c4d76af281494e0cedfb98e46d8904ae745d
+  hash: d9059e0d9653dcddea6b00d8787664f4f115898f37334ec8b28f78a5067be477
 - file: ..\src\config\sam_e54_xpro\device.h
   hash: b8fdcc4ed83daa65a6f38614a689c97d414774be19ae106e6da07556c50a2c82
 - file: ..\src\config\sam_e54_xpro\device_cache.h
@@ -542,7 +542,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_entropy_poll_hw.c
   hash: 3a5433f08ece64841501aa46493b0294a066ca66b3a3624a1de73209a1a64325
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_pk_pkcs11.c
-  hash: fbe36d452bab4772be4dc65954f86629fc4be6d11c13d5f7610a286bc117ced7
+  hash: 3126694b85068a741e66ac981e841d82fd31bc9d8af12bc51ec93d461de3f5e8
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_pkcs11.h
   hash: 9d0c115675898057a929ee8cf9049e6b21f47e3463cdd93d2faa34263a5d97d9
 - file: ..\src\config\sam_e54_xpro\network_transport\mbedtls_platform_memory.c
