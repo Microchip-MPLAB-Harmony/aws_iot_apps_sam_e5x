@@ -419,11 +419,16 @@ static TlsTransportStatus_t tlsSetup( NetworkContext_t * pNetworkContext,
              * #mbedtls_ssl_set_bio requires the second parameter as void *.
              */
             /* coverity[misra_c_2012_rule_11_2_violation] */
+
+            /* MISRA C-2023 Rule 11.2 deviated:1 Deviation record ID -  H3_AWS_IOT_MISRAC_2023_R_11_2_DR_1 */
+
             mbedtls_ssl_set_bio( &( pTlsTransportParams->sslContext.context ),
                                  ( void * ) pTlsTransportParams->tcpSocket,
                                  xMbedTLSBioTCPSocketsWrapperSend,
                                  xMbedTLSBioTCPSocketsWrapperRecv,
                                  NULL );
+
+            /* MISRAC 2023 deviation block end */
         }
     }
 
@@ -679,6 +684,8 @@ static CK_RV initializeClientKeys( SSLContext_t * pxCtx,
 }
 
 //To be used by aws_iot
+/* MISRA C-2023 Rule 17.11 deviated:1 Deviation record ID -  H3_AWS_IOT_MISRAC_2023_A_17_11_DR_1 */
+
 static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyContext,
                                          mbedtls_ctr_drbg_context * pCtrDrbgContext )
 {
@@ -715,6 +722,8 @@ static TlsTransportStatus_t initMbedtls( mbedtls_entropy_context * pEntropyConte
 
     return returnStatus;
 }
+
+/* MISRAC 2023 deviation block end */
 
 /*-----------------------------------------------------------*/
 
