@@ -89,7 +89,7 @@ Microchip or any third party.
  *
  * #define democonfigTHING_NAME    "...insert here..."
  */
-#define democonfigTHING_NAME    "mchp_freertos"
+#define democonfigTHING_NAME    "...insert here..."
 
 /**
  * @brief The MQTT client identifier used in this example.  Each client identifier
@@ -101,7 +101,7 @@ Microchip or any third party.
  * time. This client id can cause collision, if more than one instance of the same
  * binary is used at the same time to connect to the broker.
  */
-#define democonfigCLIENT_IDENTIFIER    "mchp_freertos"
+#define democonfigCLIENT_IDENTIFIER    "...insert here..."
 
 /**
  * @brief The AWS IoT broker endpoint to connect to in the demo.
@@ -112,7 +112,7 @@ Microchip or any third party.
  *
  * #define democonfigMQTT_BROKER_ENDPOINT    "...insert here..."
  */
-#define democonfigMQTT_BROKER_ENDPOINT    "a1o1j8efdlx2mm-ats.iot.us-east-1.amazonaws.com"
+#define democonfigMQTT_BROKER_ENDPOINT    "...insert here..."
 
 /**
  * @brief The port to use for the demo.
