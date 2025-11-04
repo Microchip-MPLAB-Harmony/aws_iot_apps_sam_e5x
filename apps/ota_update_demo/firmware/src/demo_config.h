@@ -98,7 +98,7 @@ Microchip or any third party.
  *
  * #define democonfigCLIENT_IDENTIFIER              "...insert here..."
  */
-#define democonfigCLIENT_IDENTIFIER       "mchp_second_freertos"
+#define democonfigCLIENT_IDENTIFIER       "...insert here..."
 
 /**
  * @brief Endpoint of the MQTT broker to connect to.
@@ -115,7 +115,7 @@ Microchip or any third party.
  *
  * #define democonfigMQTT_BROKER_ENDPOINT           "...insert here..."
  */
-#define democonfigMQTT_BROKER_ENDPOINT    "a1o1j8efdlx2mm-ats.iot.us-east-1.amazonaws.com"
+#define democonfigMQTT_BROKER_ENDPOINT    "...insert here..."
 
 /**
  * @brief The port to use for the demo.
