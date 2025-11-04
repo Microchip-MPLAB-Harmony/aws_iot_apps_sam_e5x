@@ -6,7 +6,9 @@
 ## AWS IoT Application Examples for SAM E5x Family, v1.0.0
 
 ### New Features
-- Added led_shadow_client_ecc and ota_update_demo application demos for SAM E54 Xplained Pro
+- Added the following application demos for SAM E54 Xplained Pro:
+    - led_shadow_client_ecc
+    - ota_update_demo
 
 ### Improvements and Bug Fixes
 - None
