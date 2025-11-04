@@ -22,8 +22,8 @@ data:
     - children:
       - attributes:
           id: cryptoauthlib_tng
-          x: '708'
-          y: '346'
+          x: '783'
+          y: '358'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph

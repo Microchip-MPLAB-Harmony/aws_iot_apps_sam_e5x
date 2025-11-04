@@ -22,8 +22,8 @@ data:
     - children:
       - attributes:
           id: cryptoauthlib
-          x: '807'
-          y: '10'
+          x: '933'
+          y: '9'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph

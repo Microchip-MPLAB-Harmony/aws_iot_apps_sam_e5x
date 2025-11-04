@@ -730,7 +730,7 @@ static int p11_ecdsa_sign( mbedtls_pk_context * pk,
     if ( (xHashLen <= 0U) || (xHashLen > (unsigned)MBEDTLS_MD_MAX_SIZE) )
     {
         lFinalResult = -1;
-        configASSERT( (BaseType_t)pdFALSE );
+        configASSERT( (BaseType_t)((xHashLen > 0U) && (xHashLen <= (unsigned)MBEDTLS_MD_MAX_SIZE)) );
     }
     else
     {

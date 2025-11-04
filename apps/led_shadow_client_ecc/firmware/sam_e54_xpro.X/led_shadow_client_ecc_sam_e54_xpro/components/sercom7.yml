@@ -68,8 +68,8 @@ data:
     - children:
       - attributes:
           id: sercom7
-          x: '736'
-          y: '180'
+          x: '785'
+          y: '183'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph
