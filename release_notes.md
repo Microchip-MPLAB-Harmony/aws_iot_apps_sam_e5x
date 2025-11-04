@@ -12,13 +12,13 @@
 - None
 
 ### Known Issues
-- The application demos uses cryptoauthlib library which report nine Mandatory MISRA C violations.
+- The application demos uses cryptoauthlib library which report six Mandatory MISRA C violations.
 
 ### Development Tools
 
-- [MPLAB® X IDE, v6.20](https://www.microchip.com/mplab/mplab-x-ide) or later
+- [MPLAB® X IDE, v6.25](https://www.microchip.com/mplab/mplab-x-ide) or later
 - [MPLAB® XC32 C/C++ Compiler, v5.00](https://www.microchip.com/mplab/compilers) or later
-- [MPLAB® Code Configurator(MCC) Plugin, v5.6.2](https://www.microchip.com/en-us/tools-resources/configure/mplab-code-configurator) or later
+- [MPLAB® Code Configurator(MCC) Plugin, v5.6.3](https://www.microchip.com/en-us/tools-resources/configure/mplab-code-configurator) or later
 - [MPLAB® Harmony v3 aws_iot repository, v1.0.0](https://github.com/Microchip-MPLAB-Harmony/aws_iot/tree/v1.0.0)
 - [MPLAB® Harmony v3 aws\_iot\_apps\_sam\_e5x demo apps repository, v1.0.0](https://github.com/Microchip-MPLAB-Harmony/aws_iot_apps_sam_e5x/tree/v1.0.0)
 
